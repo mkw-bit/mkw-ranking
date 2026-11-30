@@ -62,3 +62,62 @@
 /* v8.18: one fixed player-population option, no display-count dropdown */
 .toolbar .fixed-display-limit{display:flex;flex-direction:column;justify-content:center;gap:6px;flex:1;min-width:185px;font-size:12px;color:var(--muted)}
 .toolbar .fixed-display-limit strong{display:flex;align-items:center;min-height:40px;font-size:14px;color:var(--fg);font-weight:650;white-space:nowrap}
+
+/* v8.19 Smartphone layout: desktop layout remains unchanged. */
+.mobile-scroll-tip{display:none}
+@media (max-width: 720px){
+  html{-webkit-text-size-adjust:100%}
+  body{overflow-x:hidden}
+  .container{width:calc(100% - 24px);max-width:100%;}
+  header{padding:19px 0 20px}
+  .head{gap:14px}
+  .eyebrow{margin-bottom:7px;font-size:10px;letter-spacing:.1em}
+  h1{font-size:clamp(19px,5.6vw,25px);line-height:1.42;letter-spacing:-.035em;overflow-wrap:anywhere}
+  .sub{font-size:12px;line-height:1.6;margin-top:6px}
+  .counts{width:100%;gap:8px}
+  .counts>div{flex:1;min-width:0;align-items:flex-start;padding:10px 14px;gap:2px}
+  .counts strong{font-size:21px}
+  .counts span{font-size:11px}
+  main{padding-top:14px}
+  .toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;padding:12px;border-radius:10px}
+  .toolbar label,.toolbar label:has(input){flex:none;min-width:0;font-size:12px;width:100%}
+  .toolbar label:has(input){grid-column:1/-1}
+  .toolbar .fixed-display-limit{min-width:0;grid-column:1/-1;gap:1px}
+  .toolbar .fixed-display-limit strong{min-height:auto;white-space:normal;font-size:12px;line-height:1.5}
+  .toolbar .points-open{grid-column:1/-1;width:100%;height:42px;align-self:auto;border-radius:8px}
+  select,input{height:42px;font-size:16px;min-width:0;padding:8px 9px}
+  .meta{gap:5px;margin:12px 1px 9px;line-height:1.5}
+  .hint{font-size:11px;line-height:1.7;margin-bottom:9px}
+  .table-legend{gap:8px;font-size:11px;margin:10px 0 4px;padding-bottom:8px;scrollbar-width:thin}
+  .table-legend .badge{font-size:11px;padding:5px 7px}
+  .mobile-scroll-tip{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-weight:600;color:#315fa8;margin:6px 0 7px}
+  .mobile-scroll-tip span{font-size:18px;line-height:1}
+  .table-wrap{--rank-width:48px;--name-width:132px;--points-width:92px;--count-width:66px;
+    max-height:66dvh;min-height:170px;border-radius:9px;scrollbar-gutter:auto;overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+  .table-wrap table{font-size:12px}
+  .table-wrap th,.table-wrap td{padding:9px 7px;line-height:1.4}
+  .table-wrap thead th{font-size:11px}
+  .table-wrap thead th small{font-size:10px}
+  /* Only the two identifying columns stay pinned on narrow screens. */
+  .table-wrap .sticky-rank{left:0;min-width:var(--rank-width);width:var(--rank-width);max-width:var(--rank-width);z-index:5}
+  .table-wrap .sticky-name{left:var(--rank-width);min-width:var(--name-width);width:var(--name-width);max-width:var(--name-width);
+    overflow:hidden;text-overflow:ellipsis;box-shadow:2px 0 0 #dfe5ee;z-index:5}
+  .table-wrap .sticky-points,.table-wrap .sticky-count{position:static;box-shadow:none;min-width:var(--points-width);width:var(--points-width);max-width:none;z-index:auto}
+  .table-wrap .sticky-count{min-width:var(--count-width);width:var(--count-width)}
+  .table-wrap thead .sticky-rank,.table-wrap thead .sticky-name{z-index:10}
+  .table-wrap thead .sticky-points,.table-wrap thead .sticky-count{z-index:6}
+  .table-wrap .event-heading{min-width:140px;width:max-content}
+  .table-wrap .event-heading .event-sort{font-size:11px}
+  .badge{font-size:11px;padding:4px 6px}
+  .team-result{font-size:11px}
+  .points-dialog{width:calc(100vw - 20px);max-width:calc(100vw - 20px);max-height:88dvh;border-radius:12px}
+  .points-dialog-header{padding:13px 14px}
+  .points-dialog-header h2{font-size:16px}
+  .points-dialog-content{padding:12px 12px 18px;max-height:calc(88dvh - 55px);font-size:12px}
+  .points-dialog .points-table{max-width:100%;overscroll-behavior-x:contain}
+  .points-dialog .points-all{min-width:520px;font-size:12px}
+  .points-dialog .points-all td,.points-dialog .points-all th{padding:8px 11px}
+  footer{line-height:1.7;margin-top:18px;padding:15px 0 23px}
+}
+@media(max-width:360px){.table-wrap{--rank-width:43px;--name-width:116px}.table-wrap th,.table-wrap td{padding:8px 5px}.toolbar{column-gap:8px}}
