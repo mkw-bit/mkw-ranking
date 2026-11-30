@@ -121,3 +121,17 @@
   footer{line-height:1.7;margin-top:18px;padding:15px 0 23px}
 }
 @media(max-width:360px){.table-wrap{--rank-width:43px;--name-width:116px}.table-wrap th,.table-wrap td{padding:8px 5px}.toolbar{column-gap:8px}}
+
+/* v8.20: compact Player Name column, keep fixed-column offsets in sync. */
+.table-wrap{--name-width:150px}
+@media (max-width:720px){.table-wrap{--name-width:116px}}
+@media (max-width:360px){.table-wrap{--name-width:108px}}
+
+/* v8.20: one vertical scrollbar in the Points dialog.
+   Dialog frame does not scroll; only its content scrolls vertically.
+   The matrix may still scroll horizontally on small screens. */
+.points-dialog{overflow:hidden}
+.points-dialog[open]{display:flex;flex-direction:column}
+.points-dialog-header{flex:0 0 auto}
+.points-dialog-content{flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain}
+.points-dialog .points-table{overflow-x:auto;overflow-y:hidden;max-height:none}
