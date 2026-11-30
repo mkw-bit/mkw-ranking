@@ -230,7 +230,7 @@ function render(){
   shown.forEach(p=>{const r=elt('tr');r.append(elt('td','sticky-rank rank',p.rank),elt('td','sticky-name',p.name),elt('td','sticky-points num points',p.points.toLocaleString('ja-JP')),elt('td','sticky-count num',p.count));p.res.forEach((v,i)=>{const c=elt('td');c.append(decorateResult(v,p.teamNames[i],p.modes[i]));r.append(c);});frag.append(r);});
   $('tbody').replaceChildren(frag);
   $('shown').textContent=isTeamView?`${shown.length.toLocaleString('ja-JP')}チームを表示`:`${shown.length.toLocaleString('ja-JP')}名を表示`;
-  $('status').textContent=isTeamView&&!Array.isArray(data.teams6v6)?'6v6チームデータがありません。最新版.pywからranking.jsonを再生成してください。':rows.length?'':'対象の大会・チーム・選手データがありません。';
+  $('status').textContent=!included.length && $('period').value==='2027season' ? 'Coming soon — 2027season（No data）' : isTeamView&&!Array.isArray(data.teams6v6)?'6v6チームデータがありません。最新版.pywからranking.jsonを再生成してください。':rows.length?'':'対象の大会・チーム・選手データがありません。';
   $('team-view-note').hidden=!isTeamView;
   $('player-name-note').hidden=isTeamView;
   $('display-limit').hidden=isTeamView;
