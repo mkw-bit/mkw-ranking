@@ -166,7 +166,7 @@ function render(){
   if(!data)return;
   const included=activeIndices();
   const tr=elt('tr');
-  [['Rank','sticky-rank','rank'],['Player Name','sticky-name',null],['Points','sticky-points num','points'],['大会数','sticky-count num',null]].forEach(([t,c,key])=>{
+  [['Rank','sticky-rank',null],['Player Name','sticky-name',null],['Points','sticky-points num','points'],['大会数','sticky-count num',null]].forEach(([t,c,key])=>{
     const th=elt('th',c);
     if(key){
       const btn=elt('button','header-sort',t);
@@ -219,7 +219,7 @@ function render(){
       filtered.sort((a,b)=>compareEventRows(a,b,column,included[column].ev.mode,eventSortReverse));
     }else eventSortIndex=null;
   }
-  if(eventSortIndex===null && (primarySort==='rank'||primarySort==='points')){
+  if(eventSortIndex===null && primarySort==='points'){
     filtered.sort((a,b)=> (a.rank-b.rank)*(primarySortReverse?-1:1) || a.name.localeCompare(b.name,'ja'));
   }
   // Tournament sorting respects the same top-N + Finalist-experience filter.
