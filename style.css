@@ -156,3 +156,14 @@
   .table-wrap .sticky-name,.table-wrap .sticky-rank{padding-left:5px;padding-right:5px}
 }
 @media (max-width:360px){.table-wrap{--rank-width:42px;--name-width:94px}}
+
+/* v8.24: On phones, break the legend precisely between Finalist and SF. */
+.table-legend .legend-mobile-break{display:none}
+@media (max-width:720px){
+  .table-legend{flex-wrap:wrap;overflow-x:visible;white-space:nowrap;column-gap:7px;row-gap:7px}
+  .table-legend .legend-mobile-break{display:block;flex:0 0 100%;width:100%;height:0;padding:0;margin:0}
+}
+@media (max-width:380px){
+  .table-legend{column-gap:5px}
+  .table-legend .badge{font-size:10px;padding:4px 5px}
+}

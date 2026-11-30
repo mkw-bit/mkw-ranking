@@ -227,8 +227,6 @@ function render(){
   const frag=document.createDocumentFragment();
   shown.forEach(p=>{const r=elt('tr');r.append(elt('td','sticky-rank rank',p.rank),elt('td','sticky-name',p.name),elt('td','sticky-points num points',p.points.toLocaleString('ja-JP')),elt('td','sticky-count num',p.count));p.res.forEach((v,i)=>{const c=elt('td');c.append(decorateResult(v,p.teamNames[i],p.modes[i]));r.append(c);});frag.append(r);});
   $('tbody').replaceChildren(frag);
-  $('players-count').textContent=rows.length.toLocaleString('ja-JP');
-  $('events-count').textContent=included.length.toLocaleString('ja-JP');
   $('shown').textContent=`${filtered.length.toLocaleString('ja-JP')}名が該当 / ${shown.length.toLocaleString('ja-JP')}名を表示`;
   $('status').textContent=rows.length?'':'対象の大会・選手データがありません。';
   $('period-note').textContent=$('period').value==='rolling'?'最後に登録された対象大会の開始日を基準に直近52週を集計します。次の対象大会が登録されたときに期限切れポイントが失効します。':'シーズン内の獲得ポイントをすべて合計します。52週による失効はありません。';
