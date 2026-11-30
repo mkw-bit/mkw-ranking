@@ -135,3 +135,24 @@
 .points-dialog-header{flex:0 0 auto}
 .points-dialog-content{flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain}
 .points-dialog .points-table{overflow-x:auto;overflow-y:hidden;max-height:none}
+
+/* v8.21: mobile compact frozen identity columns and unified sticky table header.
+   Freeze only Rank + Player Name horizontally. ALL header cells remain sticky
+   vertically, including Points, participation count and event headings. */
+@media (max-width:720px){
+  .table-wrap{--rank-width:44px;--name-width:100px}
+  .table-wrap .sticky-rank,.table-wrap .sticky-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .table-wrap .sticky-name{left:var(--rank-width);box-shadow:2px 0 0 #dfe5ee}
+  .table-wrap thead th{position:sticky;top:0;background:#eaf0f8;z-index:8}
+  .table-wrap thead .sticky-rank,.table-wrap thead .sticky-name{z-index:12}
+  /* Only the body cells scroll horizontally; their heading cells must stay
+     vertically pinned even though these columns are not horizontally frozen. */
+  .table-wrap tbody .sticky-points,.table-wrap tbody .sticky-count{position:static}
+  .table-wrap thead .sticky-points,.table-wrap thead .sticky-count{
+    position:sticky;top:0;left:auto;z-index:8;background:#eaf0f8
+  }
+  .table-wrap .sticky-name{font-size:11px}
+  .table-wrap thead .sticky-name{font-size:10.5px}
+  .table-wrap .sticky-name,.table-wrap .sticky-rank{padding-left:5px;padding-right:5px}
+}
+@media (max-width:360px){.table-wrap{--rank-width:42px;--name-width:94px}}
