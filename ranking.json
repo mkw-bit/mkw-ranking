@@ -1,6 +1,6 @@
 {
   "title": "MKCentral 累計獲得ポイントランキング",
-  "updated": "2026-11-30 22:26 +0900",
+  "updated": "2026-11-30 22:30 +0900",
   "filter_year": "全期間",
   "filter_mode": "全形式",
   "stats": {
@@ -1039,7 +1039,7 @@
         "26th (QF) / 180pt",
         "A / 0pt",
         "18th / 540pt",
-        "SF / GK / 360pt",
+        "SF / Giant Killing / 360pt",
         "4th / 800pt"
       ]
     },
@@ -1319,7 +1319,7 @@
         "9th / 540pt",
         "QF / 180pt",
         "31st (SF) / 360pt",
-        "SF / GK / 360pt",
+        "SF / Giant Killing / 360pt",
         "16th / 540pt"
       ]
     },
@@ -1399,7 +1399,7 @@
         "1st / 1500pt",
         "9th / 540pt",
         "67th (QF) / 180pt",
-        "SF / GK / 360pt",
+        "SF / Giant Killing / 360pt",
         "5th / 800pt"
       ]
     },
@@ -1919,7 +1919,7 @@
         "15th (SF) / 360pt",
         "4th / 720pt",
         "35th (SF) / 360pt",
-        "SF / GK / 360pt",
+        "SF / Giant Killing / 360pt",
         "SF / 360pt"
       ]
     },
@@ -4079,7 +4079,7 @@
         "9th / 540pt",
         "QF / 180pt",
         "A / 0pt",
-        "SF / GK / 360pt",
+        "SF / Giant Killing / 360pt",
         "SF / 360pt"
       ]
     },
@@ -5479,7 +5479,7 @@
         "122nd (2R) / 25pt",
         "1R / 10pt",
         "A / 0pt",
-        "SF / GK / 360pt",
+        "SF / Giant Killing / 360pt",
         "1R / 10pt"
       ]
     },
@@ -11639,7 +11639,7 @@
         "65th (3R) / 45pt",
         "A / 0pt",
         "177th (3R) / 45pt",
-        "SF / GK / 360pt",
+        "SF / Giant Killing / 360pt",
         "2R / 25pt"
       ]
     },
@@ -12519,7 +12519,7 @@
         "65th (3R) / 45pt",
         "A / 0pt",
         "A / 0pt",
-        "SF / GK / 360pt",
+        "SF / Giant Killing / 360pt",
         "A / 0pt"
       ]
     },
@@ -13039,7 +13039,7 @@
         "A / 0pt",
         "A / 0pt",
         "A / 0pt",
-        "SF / GK / 360pt",
+        "SF / Giant Killing / 360pt",
         "A / 0pt"
       ]
     },
@@ -21879,7 +21879,7 @@
         "A / 0pt",
         "A / 0pt",
         "A / 0pt",
-        "SF / GK / 360pt",
+        "SF / Giant Killing / 360pt",
         "A / 0pt"
       ]
     },
@@ -21919,7 +21919,7 @@
         "A / 0pt",
         "A / 0pt",
         "A / 0pt",
-        "SF / GK / 360pt",
+        "SF / Giant Killing / 360pt",
         "A / 0pt"
       ]
     },
@@ -88219,6 +88219,43 @@
       ]
     },
     {
+      "name": "Giant Killing",
+      "results": [
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "4th / Giant Killing / 540pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "SF / Giant Killing / 360pt",
+        "A / 0pt"
+      ]
+    },
+    {
       "name": "¢ιs",
       "results": [
         "A / 0pt",
@@ -88504,43 +88541,6 @@
         "A / 0pt",
         "A / 0pt",
         "SF / RiZE / 360pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt"
-      ]
-    },
-    {
-      "name": "Giant Killing",
-      "results": [
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "4th / Giant Killing / 540pt",
         "A / 0pt",
         "A / 0pt",
         "A / 0pt",
@@ -88844,43 +88844,6 @@
         "A / 0pt",
         "A / 0pt",
         "SF / div / 360pt",
-        "A / 0pt"
-      ]
-    },
-    {
-      "name": "GK",
-      "results": [
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "SF / GK / 360pt",
         "A / 0pt"
       ]
     },
