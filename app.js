@@ -201,7 +201,7 @@ function render(){
     const modes=included.map(({ev})=>ev.mode);
     const points=res.reduce((sum,v)=>sum+score(resultText(v)),0);
     const count=res.filter(v=>!/^A\s*\//i.test(resultText(v))).length;
-    return {name:p.name,points,count,res,teamNames,modes,hasFinalist:res.some((value,i)=>isFinalistResult(value,modes[i]))};
+    return {name:String(p.name??'').replace(/［非公開］/g,'［MKC未登録］'),points,count,res,teamNames,modes,hasFinalist:res.some((value,i)=>isFinalistResult(value,modes[i]))};
   }).filter(p=>p.count>0);
   rows.sort((a,b)=>b.points-a.points||b.count-a.count||a.name.localeCompare(b.name,'ja'));
   let prior=null, rank=0;
@@ -220,7 +220,7 @@ function render(){
     }else eventSortIndex=null;
   }
   if(eventSortIndex===null && primarySort==='points'){
-    filtered.sort((a,b)=> (a.rank-b.rank)*(primarySortReverse?-1:1) || a.name.localeCompare(b.name,'ja'));
+    filtered.sort((a,b)=> (a.rank-b.rank)*(primarySortReverse?1:-1) || a.name.localeCompare(b.name,'ja'));
   }
   // Tournament sorting respects the same top-N + Finalist-experience filter.
   const shown=filtered;

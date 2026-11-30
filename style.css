@@ -167,3 +167,6 @@
   .table-legend{column-gap:5px}
   .table-legend .badge{font-size:10px;padding:4px 5px}
 }
+
+/* v8.26: player name source note */
+.player-name-note{margin-top:2px}
