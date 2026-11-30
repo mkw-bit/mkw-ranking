@@ -166,7 +166,7 @@ function render(){
   if(!data)return;
   const included=activeIndices();
   const tr=elt('tr');
-  [['Rank','sticky-rank',null],['Player Name','sticky-name',null],['Points','sticky-points num','points'],['大会数','sticky-count num',null]].forEach(([t,c,key])=>{
+  [['Rank','sticky-rank',null],[$('mode').value==='6v6'?'Team Name':'Player Name','sticky-name',null],['Points','sticky-points num','points'],['大会数','sticky-count num',null]].forEach(([t,c,key])=>{
     const th=elt('th',c);
     if(key){
       const btn=elt('button','header-sort',t);
@@ -195,7 +195,9 @@ function render(){
     th.append(btn,elt('small','',ev.date));tr.append(th);
   });
   $('thead').replaceChildren(tr);
-  const rows=data.players.map(p=>{
+  const isTeamView=$('mode').value==='6v6';
+  const population=isTeamView ? (Array.isArray(data.teams6v6)?data.teams6v6:[]) : data.players;
+  const rows=population.map(p=>{
     const res=included.map(({i})=>p.results?.[i] ?? 'A / 0pt');
     const teamNames=included.map(({ev,i},col)=>teamFor(p,ev,i,res[col]));
     const modes=included.map(({ev})=>ev.mode);
@@ -209,7 +211,7 @@ function render(){
   // Limit the eligible population by OVERALL Points rank before any tournament
   // sorting. All Finalist-experienced players in the selected period are added.
   // Tied ranks at the boundary are included together.
-  const eligible=rows.filter(p=>p.rank<=100||p.hasFinalist);
+  const eligible=isTeamView ? rows.slice(0,12) : rows.filter(p=>p.rank<=100||p.hasFinalist);
   const query=$('search').value.trim().toLocaleLowerCase();
   let filtered=eligible.filter(p=>p.name.toLocaleLowerCase().includes(query));
   if(eventSortIndex!==null){
@@ -227,8 +229,13 @@ function render(){
   const frag=document.createDocumentFragment();
   shown.forEach(p=>{const r=elt('tr');r.append(elt('td','sticky-rank rank',p.rank),elt('td','sticky-name',p.name),elt('td','sticky-points num points',p.points.toLocaleString('ja-JP')),elt('td','sticky-count num',p.count));p.res.forEach((v,i)=>{const c=elt('td');c.append(decorateResult(v,p.teamNames[i],p.modes[i]));r.append(c);});frag.append(r);});
   $('tbody').replaceChildren(frag);
-  $('shown').textContent=`${filtered.length.toLocaleString('ja-JP')}名が該当 / ${shown.length.toLocaleString('ja-JP')}名を表示`;
-  $('status').textContent=rows.length?'':'対象の大会・選手データがありません。';
+  $('shown').textContent=isTeamView?`${shown.length.toLocaleString('ja-JP')}チームを表示`:`${shown.length.toLocaleString('ja-JP')}名を表示`;
+  $('status').textContent=isTeamView&&!Array.isArray(data.teams6v6)?'6v6チームデータがありません。最新版.pywからranking.jsonを再生成してください。':rows.length?'':'対象の大会・チーム・選手データがありません。';
+  $('team-view-note').hidden=!isTeamView;
+  $('player-name-note').hidden=isTeamView;
+  $('display-limit').hidden=isTeamView;
+  $('mobile-label').textContent=isTeamView?'Rank・Team Nameは固定表示':'Rank・Player Nameは固定表示';
+  $('search-label').firstChild.textContent=isTeamView?'チーム名で検索':'プレイヤー名で検索';
   $('period-note').textContent=$('period').value==='rolling'?'最後に登録された対象大会の開始日を基準に直近52週を集計します。次の対象大会が登録されたときに期限切れポイントが失効します。':'シーズン内の獲得ポイントをすべて合計します。52週による失効はありません。';
 }
 async function start(){try{
