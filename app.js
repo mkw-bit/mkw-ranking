@@ -213,7 +213,7 @@ function render(){
   // Limit the eligible population by OVERALL Points rank before any tournament
   // sorting. All Finalist-experienced players in the selected period are added.
   // Tied ranks at the boundary are included together.
-  const eligible=isTeamView ? rows.slice(0,12) : rows.filter(p=>p.rank<=100||p.hasFinalist);
+  const eligible=isTeamView ? rows.slice(0,24) : rows.filter(p=>p.rank<=300||p.hasFinalist);
   const query=$('search').value.trim().toLocaleLowerCase();
   let filtered=eligible.filter(p=>p.name.toLocaleLowerCase().includes(query));
   if(eventSortIndex!==null){
