@@ -153,7 +153,9 @@ function renderPoints(){
   table.append(body);$('points-table').replaceChildren(table);
 }
 function activeIndices(){
-  const period=$('period').value, mode=$('mode').value;
+  const period=$('period').value, selection=$('mode').value;
+  // The team-only view shares the same 6v6 tournaments as the individual view.
+  const mode=selection==='6v6-team'?'6v6':selection;
   const dates=data.events.map(beginning);
   const latest=dates.filter(Boolean).reduce((a,b)=>!a||b>a?b:a,null);
   // One shared cutoff, independent of the display-mode filter.
@@ -166,7 +168,7 @@ function render(){
   if(!data)return;
   const included=activeIndices();
   const tr=elt('tr');
-  [['Rank','sticky-rank',null],[$('mode').value==='6v6'?'Team Name':'Player Name','sticky-name',null],['Points','sticky-points num','points'],['大会数','sticky-count num',null]].forEach(([t,c,key])=>{
+  [['Rank','sticky-rank',null],[$('mode').value==='6v6-team'?'Team Name':'Player Name','sticky-name',null],['Points','sticky-points num','points'],['大会数','sticky-count num',null]].forEach(([t,c,key])=>{
     const th=elt('th',c);
     if(key){
       const btn=elt('button','header-sort',t);
@@ -195,7 +197,7 @@ function render(){
     th.append(btn,elt('small','',ev.date));tr.append(th);
   });
   $('thead').replaceChildren(tr);
-  const isTeamView=$('mode').value==='6v6';
+  const isTeamView=$('mode').value==='6v6-team';
   const population=isTeamView ? (Array.isArray(data.teams6v6)?data.teams6v6:[]) : data.players;
   const rows=population.map(p=>{
     const res=included.map(({i})=>p.results?.[i] ?? 'A / 0pt');
