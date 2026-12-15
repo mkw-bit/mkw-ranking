@@ -1,6 +1,6 @@
 {
   "title": "MKCentral 累計獲得ポイントランキング",
-  "updated": "2026-12-15 04:34 +0900",
+  "updated": "2026-12-15 19:06 +0900",
   "filter_year": "全期間",
   "filter_mode": "全形式",
   "stats": {
@@ -648,7 +648,7 @@
         "3rd / 720pt",
         "A / 0pt",
         "SF / 360pt",
-        "9th / 720pt",
+        "8th / 720pt",
         "6th (SF) / Ad astra / 360pt",
         "5th / 540pt",
         "4th / 720pt",
@@ -771,7 +771,7 @@
         "4th / 720pt",
         "99th (3R) / 45pt",
         "3rd / 800pt",
-        "18th / 540pt",
+        "17th / 540pt",
         "2nd / ΛF / 720pt",
         "A / 0pt",
         "5th / 540pt",
@@ -812,7 +812,7 @@
         "1st / 1360pt",
         "75th (QF) / 180pt",
         "SF / 360pt",
-        "15th / 540pt",
+        "14th / 540pt",
         "6th (SF) / Ad astra / 360pt",
         "2nd / 760pt",
         "8th / 540pt",
@@ -991,7 +991,7 @@
     {
       "rank": 20,
       "name": "ぼちやま",
-      "points": 11445,
+      "points": 11525,
       "participations": 26,
       "results": [
         "SF / Ad astra / 360pt",
@@ -1017,7 +1017,7 @@
         "2nd / 800pt",
         "39th (SF) / 360pt",
         "7th / 540pt",
-        "7th / 720pt",
+        "5th / 800pt",
         "4th / Giant Killing / 540pt",
         "13th (QF) / 180pt",
         "9th (4R) / 90pt",
@@ -1386,7 +1386,7 @@
         "6th / 540pt",
         "A / 0pt",
         "SF / 360pt",
-        "6th / 800pt",
+        "5th / 800pt",
         "1st / Dystopia / 1080pt",
         "1st / 1220pt",
         "17th (4R) / 90pt",
@@ -2165,7 +2165,7 @@
         "3R / 45pt",
         "153rd (3R) / 45pt",
         "8th / 540pt",
-        "22nd / 540pt",
+        "21st / 540pt",
         "9th (QF) / New virtue Know / 180pt",
         "17th (QF) / 180pt",
         "11th (4R) / 90pt",
@@ -2329,7 +2329,7 @@
         "A / 0pt",
         "69th (QF) / 180pt",
         "SF / 360pt",
-        "16th / 540pt",
+        "14th / 540pt",
         "5th (SF) / anb / 360pt",
         "17th (QF) / 180pt",
         "A / 0pt",
@@ -8902,7 +8902,48 @@
       ]
     },
     {
-      "rank": 213,
+      "rank": 210,
+      "name": "TQ",
+      "points": 1620,
+      "participations": 5,
+      "results": [
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "SF / 360pt",
+        "81st (QF) / 180pt",
+        "A / 0pt",
+        "QF / 180pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "78th (QF) / 180pt",
+        "A / 0pt",
+        "12th / 720pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt"
+      ]
+    },
+    {
+      "rank": 214,
       "name": "べんたろー",
       "points": 1585,
       "participations": 18,
@@ -8943,7 +8984,7 @@
       ]
     },
     {
-      "rank": 214,
+      "rank": 215,
       "name": "Anan",
       "points": 1575,
       "participations": 18,
@@ -8984,7 +9025,7 @@
       ]
     },
     {
-      "rank": 214,
+      "rank": 215,
       "name": "iessa",
       "points": 1575,
       "participations": 7,
@@ -9025,7 +9066,7 @@
       ]
     },
     {
-      "rank": 216,
+      "rank": 217,
       "name": "Aozora",
       "points": 1565,
       "participations": 20,
@@ -9066,7 +9107,7 @@
       ]
     },
     {
-      "rank": 217,
+      "rank": 218,
       "name": "アユーラ",
       "points": 1555,
       "participations": 30,
@@ -9107,7 +9148,7 @@
       ]
     },
     {
-      "rank": 218,
+      "rank": 219,
       "name": "nea",
       "points": 1535,
       "participations": 14,
@@ -9148,7 +9189,7 @@
       ]
     },
     {
-      "rank": 219,
+      "rank": 220,
       "name": "Rom MK",
       "points": 1505,
       "participations": 14,
@@ -9189,7 +9230,7 @@
       ]
     },
     {
-      "rank": 220,
+      "rank": 221,
       "name": "1119B1",
       "points": 1495,
       "participations": 28,
@@ -9230,7 +9271,7 @@
       ]
     },
     {
-      "rank": 221,
+      "rank": 222,
       "name": "Sesame",
       "points": 1485,
       "participations": 22,
@@ -9271,7 +9312,7 @@
       ]
     },
     {
-      "rank": 221,
+      "rank": 222,
       "name": "にこまる",
       "points": 1485,
       "participations": 20,
@@ -9312,7 +9353,7 @@
       ]
     },
     {
-      "rank": 221,
+      "rank": 222,
       "name": "としとん",
       "points": 1485,
       "participations": 19,
@@ -9353,7 +9394,7 @@
       ]
     },
     {
-      "rank": 224,
+      "rank": 225,
       "name": "saijaku",
       "points": 1480,
       "participations": 10,
@@ -9394,7 +9435,7 @@
       ]
     },
     {
-      "rank": 225,
+      "rank": 226,
       "name": "はせぴょん",
       "points": 1475,
       "participations": 13,
@@ -9435,7 +9476,7 @@
       ]
     },
     {
-      "rank": 225,
+      "rank": 226,
       "name": "P1to",
       "points": 1475,
       "participations": 12,
@@ -9476,7 +9517,7 @@
       ]
     },
     {
-      "rank": 227,
+      "rank": 228,
       "name": "NEVER CRY",
       "points": 1470,
       "participations": 21,
@@ -9517,7 +9558,7 @@
       ]
     },
     {
-      "rank": 227,
+      "rank": 228,
       "name": "am",
       "points": 1470,
       "participations": 15,
@@ -9558,7 +9599,7 @@
       ]
     },
     {
-      "rank": 229,
+      "rank": 230,
       "name": "mezapaika",
       "points": 1455,
       "participations": 30,
@@ -9599,7 +9640,7 @@
       ]
     },
     {
-      "rank": 230,
+      "rank": 231,
       "name": "Dan.",
       "points": 1445,
       "participations": 21,
@@ -9640,7 +9681,7 @@
       ]
     },
     {
-      "rank": 231,
+      "rank": 232,
       "name": "yoshira",
       "points": 1440,
       "participations": 7,
@@ -9681,48 +9722,7 @@
       ]
     },
     {
-      "rank": 231,
-      "name": "TQ",
-      "points": 1440,
-      "participations": 5,
-      "results": [
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "SF / 360pt",
-        "81st (QF) / 180pt",
-        "A / 0pt",
-        "QF / 180pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "78th (QF) / 180pt",
-        "A / 0pt",
-        "13th / 540pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt"
-      ]
-    },
-    {
-      "rank": 231,
+      "rank": 232,
       "name": "RyanBritish",
       "points": 1440,
       "participations": 3,
