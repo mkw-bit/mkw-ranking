@@ -1,6 +1,6 @@
 {
   "title": "MKCentral 累計獲得ポイントランキング",
-  "updated": "2026-12-15 19:06 +0900",
+  "updated": "2026-12-15 19:26 +0900",
   "filter_year": "全期間",
   "filter_mode": "全形式",
   "stats": {
@@ -663,7 +663,7 @@
     {
       "rank": 12,
       "name": "nerune",
-      "points": 16200,
+      "points": 16020,
       "participations": 30,
       "results": [
         "4th / Zenith way / 540pt",
@@ -675,7 +675,7 @@
         "10th / 540pt",
         "4th / 720pt",
         "3R / 45pt",
-        "4th / 720pt",
+        "6th / 540pt",
         "A / 0pt",
         "7th (SF) / Zenith way / 360pt",
         "3R / 45pt",
@@ -745,7 +745,7 @@
     {
       "rank": 14,
       "name": "moa",
-      "points": 15390,
+      "points": 15210,
       "participations": 30,
       "results": [
         "2nd / Dystopia / 720pt",
@@ -757,7 +757,7 @@
         "3R / 45pt",
         "4th / 720pt",
         "13th / 540pt",
-        "4th / 720pt",
+        "6th / 540pt",
         "37th (QF) / 180pt",
         "7th (SF) / Dystopia / 360pt",
         "SF / 360pt",
@@ -1031,6 +1031,47 @@
     },
     {
       "rank": 21,
+      "name": "Red",
+      "points": 11430,
+      "participations": 31,
+      "results": [
+        "2nd / Dystopia / 720pt",
+        "141st (3R) / 45pt",
+        "15th / 540pt",
+        "2nd / Dystopia / 720pt",
+        "7th / 540pt",
+        "6th / 540pt",
+        "SF / 360pt",
+        "2nd / 800pt",
+        "20th / 540pt",
+        "4th / 720pt",
+        "2nd / 940pt",
+        "7th (SF) / Dystopia / 360pt",
+        "4th / 800pt",
+        "8th / 720pt",
+        "SF / 360pt",
+        "4R / 90pt",
+        "17th (QF) / 180pt",
+        "17th (QF) / 180pt",
+        "4th / anb / 540pt",
+        "9th / 540pt",
+        "QF / 180pt",
+        "81st (QF) / 180pt",
+        "QF / 180pt",
+        "3R / 45pt",
+        "5th (SF) / anb / 360pt",
+        "25th (3R) / 45pt",
+        "50th (3R) / 45pt",
+        "3R / 45pt",
+        "99th (2R) / 25pt",
+        "3R / 45pt",
+        "153rd (3R) / 45pt",
+        "A / 0pt",
+        "A / 0pt"
+      ]
+    },
+    {
+      "rank": 22,
       "name": "player2695",
       "points": 11320,
       "participations": 24,
@@ -1071,7 +1112,7 @@
       ]
     },
     {
-      "rank": 22,
+      "rank": 23,
       "name": "melon",
       "points": 11285,
       "participations": 29,
@@ -1107,47 +1148,6 @@
         "41st (QF) / 180pt",
         "SF / 360pt",
         "A / 0pt",
-        "A / 0pt",
-        "A / 0pt"
-      ]
-    },
-    {
-      "rank": 23,
-      "name": "Red",
-      "points": 11250,
-      "participations": 31,
-      "results": [
-        "2nd / Dystopia / 720pt",
-        "141st (3R) / 45pt",
-        "15th / 540pt",
-        "2nd / Dystopia / 720pt",
-        "7th / 540pt",
-        "6th / 540pt",
-        "SF / 360pt",
-        "2nd / 800pt",
-        "20th / 540pt",
-        "6th / 540pt",
-        "2nd / 940pt",
-        "7th (SF) / Dystopia / 360pt",
-        "4th / 800pt",
-        "8th / 720pt",
-        "SF / 360pt",
-        "4R / 90pt",
-        "17th (QF) / 180pt",
-        "17th (QF) / 180pt",
-        "4th / anb / 540pt",
-        "9th / 540pt",
-        "QF / 180pt",
-        "81st (QF) / 180pt",
-        "QF / 180pt",
-        "3R / 45pt",
-        "5th (SF) / anb / 360pt",
-        "25th (3R) / 45pt",
-        "50th (3R) / 45pt",
-        "3R / 45pt",
-        "99th (2R) / 25pt",
-        "3R / 45pt",
-        "153rd (3R) / 45pt",
         "A / 0pt",
         "A / 0pt"
       ]
@@ -1605,47 +1605,6 @@
     },
     {
       "rank": 35,
-      "name": "Ruri",
-      "points": 9100,
-      "participations": 28,
-      "results": [
-        "4th / Zenith way / 540pt",
-        "115th (3R) / 45pt",
-        "A / 0pt",
-        "9th (QF) / Zenith way / 180pt",
-        "QF / 180pt",
-        "7th (SF) / 360pt",
-        "QF / 180pt",
-        "29th (QF) / 180pt",
-        "SF / 360pt",
-        "4th / 720pt",
-        "73rd (3R) / 45pt",
-        "7th (SF) / Zenith way / 360pt",
-        "SF / 360pt",
-        "A / 0pt",
-        "QF / 180pt",
-        "QF / 180pt",
-        "A / 0pt",
-        "9th (SF) / 360pt",
-        "SF / Zenith way / 360pt",
-        "45th (QF) / 180pt",
-        "SF / 360pt",
-        "18th / 540pt",
-        "SF / 360pt",
-        "SF / 360pt",
-        "9th (QF) / Zenith way / 180pt",
-        "5th / 540pt",
-        "A / 0pt",
-        "20th / 540pt",
-        "6th / 720pt",
-        "1R / 10pt",
-        "A / 0pt",
-        "4th / Zenith way / 540pt",
-        "QF / 180pt"
-      ]
-    },
-    {
-      "rank": 36,
       "name": "ht",
       "points": 9035,
       "participations": 23,
@@ -1686,7 +1645,7 @@
       ]
     },
     {
-      "rank": 37,
+      "rank": 36,
       "name": "Starlow",
       "points": 8925,
       "participations": 10,
@@ -1724,6 +1683,47 @@
         "A / 0pt",
         "2nd / ΛF / 720pt",
         "A / 0pt"
+      ]
+    },
+    {
+      "rank": 37,
+      "name": "Ruri",
+      "points": 8920,
+      "participations": 28,
+      "results": [
+        "4th / Zenith way / 540pt",
+        "115th (3R) / 45pt",
+        "A / 0pt",
+        "9th (QF) / Zenith way / 180pt",
+        "QF / 180pt",
+        "7th (SF) / 360pt",
+        "QF / 180pt",
+        "29th (QF) / 180pt",
+        "SF / 360pt",
+        "6th / 540pt",
+        "73rd (3R) / 45pt",
+        "7th (SF) / Zenith way / 360pt",
+        "SF / 360pt",
+        "A / 0pt",
+        "QF / 180pt",
+        "QF / 180pt",
+        "A / 0pt",
+        "9th (SF) / 360pt",
+        "SF / Zenith way / 360pt",
+        "45th (QF) / 180pt",
+        "SF / 360pt",
+        "18th / 540pt",
+        "SF / 360pt",
+        "SF / 360pt",
+        "9th (QF) / Zenith way / 180pt",
+        "5th / 540pt",
+        "A / 0pt",
+        "20th / 540pt",
+        "6th / 720pt",
+        "1R / 10pt",
+        "A / 0pt",
+        "4th / Zenith way / 540pt",
+        "QF / 180pt"
       ]
     },
     {
@@ -2753,6 +2753,47 @@
     },
     {
       "rank": 63,
+      "name": "solea",
+      "points": 5505,
+      "participations": 27,
+      "results": [
+        "A / 0pt",
+        "A / 0pt",
+        "3R / 45pt",
+        "A / 0pt",
+        "1R / 10pt",
+        "17th (QF) / 180pt",
+        "QF / 180pt",
+        "17th (QF) / 180pt",
+        "QF / 180pt",
+        "4th / 720pt",
+        "33rd (QF) / 180pt",
+        "4th / anb / 540pt",
+        "15th / 540pt",
+        "67th (QF) / 180pt",
+        "QF / 180pt",
+        "4R / 90pt",
+        "13th (QF) / 180pt",
+        "A / 0pt",
+        "4th / anb / 540pt",
+        "9th / 540pt",
+        "3R / 45pt",
+        "86th (QF) / 180pt",
+        "A / 0pt",
+        "QF / 180pt",
+        "5th (SF) / anb / 360pt",
+        "25th (3R) / 45pt",
+        "50th (3R) / 45pt",
+        "3R / 45pt",
+        "99th (2R) / 25pt",
+        "3R / 45pt",
+        "122nd (3R) / 45pt",
+        "A / 0pt",
+        "2R / 25pt"
+      ]
+    },
+    {
+      "rank": 64,
       "name": "サワっち",
       "points": 5460,
       "participations": 27,
@@ -2793,7 +2834,7 @@
       ]
     },
     {
-      "rank": 64,
+      "rank": 65,
       "name": "aru",
       "points": 5450,
       "participations": 28,
@@ -2834,7 +2875,7 @@
       ]
     },
     {
-      "rank": 65,
+      "rank": 66,
       "name": "sabatora",
       "points": 5405,
       "participations": 26,
@@ -2875,7 +2916,7 @@
       ]
     },
     {
-      "rank": 65,
+      "rank": 66,
       "name": "ain",
       "points": 5405,
       "participations": 24,
@@ -2916,7 +2957,7 @@
       ]
     },
     {
-      "rank": 67,
+      "rank": 68,
       "name": "Vippa",
       "points": 5390,
       "participations": 25,
@@ -2957,7 +2998,7 @@
       ]
     },
     {
-      "rank": 68,
+      "rank": 69,
       "name": "えすか",
       "points": 5360,
       "participations": 22,
@@ -2998,7 +3039,7 @@
       ]
     },
     {
-      "rank": 68,
+      "rank": 69,
       "name": "こまみ",
       "points": 5360,
       "participations": 21,
@@ -3036,47 +3077,6 @@
         "A / 0pt",
         "A / 0pt",
         "A / 0pt"
-      ]
-    },
-    {
-      "rank": 70,
-      "name": "solea",
-      "points": 5325,
-      "participations": 27,
-      "results": [
-        "A / 0pt",
-        "A / 0pt",
-        "3R / 45pt",
-        "A / 0pt",
-        "1R / 10pt",
-        "17th (QF) / 180pt",
-        "QF / 180pt",
-        "17th (QF) / 180pt",
-        "QF / 180pt",
-        "6th / 540pt",
-        "33rd (QF) / 180pt",
-        "4th / anb / 540pt",
-        "15th / 540pt",
-        "67th (QF) / 180pt",
-        "QF / 180pt",
-        "4R / 90pt",
-        "13th (QF) / 180pt",
-        "A / 0pt",
-        "4th / anb / 540pt",
-        "9th / 540pt",
-        "3R / 45pt",
-        "86th (QF) / 180pt",
-        "A / 0pt",
-        "QF / 180pt",
-        "5th (SF) / anb / 360pt",
-        "25th (3R) / 45pt",
-        "50th (3R) / 45pt",
-        "3R / 45pt",
-        "99th (2R) / 25pt",
-        "3R / 45pt",
-        "122nd (3R) / 45pt",
-        "A / 0pt",
-        "2R / 25pt"
       ]
     },
     {
@@ -13166,7 +13166,48 @@
       ]
     },
     {
-      "rank": 317,
+      "rank": 316,
+      "name": "satu",
+      "points": 935,
+      "participations": 7,
+      "results": [
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "2R / 25pt",
+        "4th / 720pt",
+        "A / 0pt",
+        "A / 0pt",
+        "2R / 25pt",
+        "193rd (2R) / 25pt",
+        "A / 0pt",
+        "4R / 90pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "259th (2R) / 25pt",
+        "A / 0pt",
+        "2R / 25pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt",
+        "A / 0pt"
+      ]
+    },
+    {
+      "rank": 318,
       "name": "dumo",
       "points": 930,
       "participations": 12,
@@ -13207,7 +13248,7 @@
       ]
     },
     {
-      "rank": 318,
+      "rank": 319,
       "name": "Borger / Canari",
       "points": 925,
       "participations": 3,
@@ -13248,7 +13289,7 @@
       ]
     },
     {
-      "rank": 318,
+      "rank": 319,
       "name": "q",
       "points": 925,
       "participations": 3,
@@ -13289,7 +13330,7 @@
       ]
     },
     {
-      "rank": 320,
+      "rank": 321,
       "name": "unagi0624",
       "points": 910,
       "participations": 19,
@@ -13330,7 +13371,7 @@
       ]
     },
     {
-      "rank": 320,
+      "rank": 321,
       "name": "dmaru",
       "points": 910,
       "participations": 15,
@@ -13371,7 +13412,7 @@
       ]
     },
     {
-      "rank": 320,
+      "rank": 321,
       "name": "若林ちとす",
       "points": 910,
       "participations": 4,
@@ -13412,7 +13453,7 @@
       ]
     },
     {
-      "rank": 320,
+      "rank": 321,
       "name": "Sigumi",
       "points": 910,
       "participations": 3,
@@ -13453,7 +13494,7 @@
       ]
     },
     {
-      "rank": 324,
+      "rank": 325,
       "name": "ごうごう丸",
       "points": 905,
       "participations": 24,
@@ -13494,7 +13535,7 @@
       ]
     },
     {
-      "rank": 324,
+      "rank": 325,
       "name": "SCORDE",
       "points": 905,
       "participations": 22,
@@ -13535,7 +13576,7 @@
       ]
     },
     {
-      "rank": 326,
+      "rank": 327,
       "name": "koki",
       "points": 900,
       "participations": 17,
@@ -13576,7 +13617,7 @@
       ]
     },
     {
-      "rank": 326,
+      "rank": 327,
       "name": "Aleformula",
       "points": 900,
       "participations": 4,
@@ -13617,7 +13658,7 @@
       ]
     },
     {
-      "rank": 326,
+      "rank": 327,
       "name": "JOJO www",
       "points": 900,
       "participations": 2,
@@ -13658,7 +13699,7 @@
       ]
     },
     {
-      "rank": 329,
+      "rank": 330,
       "name": "FGsakuya",
       "points": 890,
       "participations": 24,
@@ -13699,7 +13740,7 @@
       ]
     },
     {
-      "rank": 330,
+      "rank": 331,
       "name": "Aqua",
       "points": 885,
       "participations": 25,
@@ -13740,7 +13781,7 @@
       ]
     },
     {
-      "rank": 330,
+      "rank": 331,
       "name": "でぃーだい",
       "points": 885,
       "participations": 13,
@@ -13781,7 +13822,7 @@
       ]
     },
     {
-      "rank": 332,
+      "rank": 333,
       "name": "アタマスーパー",
       "points": 880,
       "participations": 23,
@@ -13822,7 +13863,7 @@
       ]
     },
     {
-      "rank": 333,
+      "rank": 334,
       "name": "くれーぷ",
       "points": 875,
       "participations": 11,
@@ -13863,7 +13904,7 @@
       ]
     },
     {
-      "rank": 334,
+      "rank": 335,
       "name": "sinh",
       "points": 870,
       "participations": 20,
@@ -13904,7 +13945,7 @@
       ]
     },
     {
-      "rank": 335,
+      "rank": 336,
       "name": "テザりんご",
       "points": 860,
       "participations": 5,
@@ -13945,7 +13986,7 @@
       ]
     },
     {
-      "rank": 336,
+      "rank": 337,
       "name": "パニックに陥った櫻井翔",
       "points": 855,
       "participations": 20,
@@ -13986,7 +14027,7 @@
       ]
     },
     {
-      "rank": 336,
+      "rank": 337,
       "name": "なめ",
       "points": 855,
       "participations": 18,
@@ -14027,7 +14068,7 @@
       ]
     },
     {
-      "rank": 338,
+      "rank": 339,
       "name": "tooka",
       "points": 850,
       "participations": 18,
@@ -14068,7 +14109,7 @@
       ]
     },
     {
-      "rank": 339,
+      "rank": 340,
       "name": "Minh",
       "points": 845,
       "participations": 17,
@@ -14109,7 +14150,7 @@
       ]
     },
     {
-      "rank": 339,
+      "rank": 340,
       "name": "sakurai",
       "points": 845,
       "participations": 10,
@@ -14150,7 +14191,7 @@
       ]
     },
     {
-      "rank": 339,
+      "rank": 340,
       "name": "おたけ",
       "points": 845,
       "participations": 7,
@@ -14191,7 +14232,7 @@
       ]
     },
     {
-      "rank": 342,
+      "rank": 343,
       "name": "Yuutaka",
       "points": 835,
       "participations": 13,
@@ -14232,7 +14273,7 @@
       ]
     },
     {
-      "rank": 343,
+      "rank": 344,
       "name": "しんしあ",
       "points": 820,
       "participations": 9,
@@ -14273,7 +14314,7 @@
       ]
     },
     {
-      "rank": 344,
+      "rank": 345,
       "name": "maguna",
       "points": 815,
       "participations": 20,
@@ -14314,7 +14355,7 @@
       ]
     },
     {
-      "rank": 344,
+      "rank": 345,
       "name": "えんじゅ",
       "points": 815,
       "participations": 12,
@@ -14355,7 +14396,7 @@
       ]
     },
     {
-      "rank": 346,
+      "rank": 347,
       "name": "nishikianago613",
       "points": 810,
       "participations": 17,
@@ -14396,7 +14437,7 @@
       ]
     },
     {
-      "rank": 346,
+      "rank": 347,
       "name": "Kirio",
       "points": 810,
       "participations": 4,
@@ -14437,7 +14478,7 @@
       ]
     },
     {
-      "rank": 348,
+      "rank": 349,
       "name": "Rys",
       "points": 805,
       "participations": 14,
@@ -14478,7 +14519,7 @@
       ]
     },
     {
-      "rank": 348,
+      "rank": 349,
       "name": "Gooofffo3",
       "points": 805,
       "participations": 11,
@@ -14519,7 +14560,7 @@
       ]
     },
     {
-      "rank": 348,
+      "rank": 349,
       "name": "OME",
       "points": 805,
       "participations": 9,
@@ -14560,7 +14601,7 @@
       ]
     },
     {
-      "rank": 351,
+      "rank": 352,
       "name": "muuusu",
       "points": 790,
       "participations": 22,
@@ -14601,7 +14642,7 @@
       ]
     },
     {
-      "rank": 351,
+      "rank": 352,
       "name": "asumi",
       "points": 790,
       "participations": 8,
@@ -14642,7 +14683,7 @@
       ]
     },
     {
-      "rank": 353,
+      "rank": 354,
       "name": "Sanenyaan",
       "points": 785,
       "participations": 25,
@@ -14683,7 +14724,7 @@
       ]
     },
     {
-      "rank": 354,
+      "rank": 355,
       "name": "そうし",
       "points": 770,
       "participations": 16,
@@ -14724,7 +14765,7 @@
       ]
     },
     {
-      "rank": 354,
+      "rank": 355,
       "name": "Masato",
       "points": 770,
       "participations": 14,
@@ -14765,7 +14806,7 @@
       ]
     },
     {
-      "rank": 354,
+      "rank": 355,
       "name": "Asaoki",
       "points": 770,
       "participations": 4,
@@ -14806,7 +14847,7 @@
       ]
     },
     {
-      "rank": 357,
+      "rank": 358,
       "name": "ああん",
       "points": 765,
       "participations": 12,
@@ -14847,7 +14888,7 @@
       ]
     },
     {
-      "rank": 358,
+      "rank": 359,
       "name": "haruharu 03824",
       "points": 760,
       "participations": 8,
@@ -14888,7 +14929,7 @@
       ]
     },
     {
-      "rank": 359,
+      "rank": 360,
       "name": "ちぴちゃぱ",
       "points": 755,
       "participations": 8,
@@ -14921,47 +14962,6 @@
         "A / 0pt",
         "A / 0pt",
         "1R / 10pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt"
-      ]
-    },
-    {
-      "rank": 359,
-      "name": "satu",
-      "points": 755,
-      "participations": 7,
-      "results": [
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "2R / 25pt",
-        "6th / 540pt",
-        "A / 0pt",
-        "A / 0pt",
-        "2R / 25pt",
-        "193rd (2R) / 25pt",
-        "A / 0pt",
-        "4R / 90pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "259th (2R) / 25pt",
-        "A / 0pt",
-        "2R / 25pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
-        "A / 0pt",
         "A / 0pt",
         "A / 0pt",
         "A / 0pt",
