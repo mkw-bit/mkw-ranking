@@ -235,7 +235,8 @@ function render(){
   $('status').textContent=!included.length && $('period').value==='2027season' ? 'Coming soon — 2027season（No data）' : isTeamView&&!Array.isArray(data.teams6v6)?'6v6チームデータがありません。最新版.pywからranking.jsonを再生成してください。':rows.length?'':'対象の大会・チーム・選手データがありません。';
   $('team-view-note').hidden=!isTeamView;
   $('player-name-note').hidden=isTeamView;
-  $('display-limit').hidden=isTeamView;
+  $('display-limit').hidden=false;
+  $('display-limit').querySelector('strong').textContent=isTeamView?'上位24チーム':'上位300位＋Finalist経験者';
   $('mobile-label').textContent=isTeamView?'Rank・Team Nameは固定表示':'Rank・Player Nameは固定表示';
   $('search-label').firstChild.textContent=isTeamView?'チーム名で検索':'プレイヤー名で検索';
   $('period-note').textContent=$('period').value==='rolling'?'最後に登録された対象大会の開始日を基準に直近52週を集計します。次の対象大会が登録されたときに期限切れポイントが失効します。':'シーズン内の獲得ポイントをすべて合計します。52週による失効はありません。';
