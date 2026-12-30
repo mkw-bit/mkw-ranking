@@ -1,6 +1,6 @@
 'use strict';
 
-/* MKW historical records, v13.0. Uses only ranking.json; no external calculation services. */
+/* MKW historical records, v15.0. Uses only ranking.json; no external calculation services. */
 const MKWRecords = (() => {
   const MODES = ['all', 'FFA', '2v2', '3v3', '4v4', '6v6'];
   const SIZE = {FFA:1, '2v2':2, '3v3':3, '4v4':4, '6v6':6};
@@ -539,7 +539,7 @@ if(typeof document!=='undefined') {
       section.append(head);
       if(!rows.length){section.append(element('p','record-empty','該当する記録はありません。'));return section;}
       const scroll=element('div','record-scroll');
-      const table=element('table','record-table');
+      const table=element('table','record-table'+(detailHeading?' record-table-with-detail':'')+(detailNumeric?' record-table-numeric-detail':''));
       table.setAttribute('aria-label',title);
       const thead=element('thead'), hr=element('tr');
       hr.append(element('th','record-rank','Rank'),element('th','',kind==='チーム'?'Team Name':'Player Name'),element('th','num',valueHeading));

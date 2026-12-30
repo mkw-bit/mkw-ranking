@@ -170,11 +170,46 @@
     @media(max-width:920px){
       .records-page .record-swipe{display:block}
     }
-    @media(max-width:760px){
+    /* v15: every phone-sized record card fits the available width.
+       Keep the preceding horizontal trios and desktop column widths unchanged. */
+    @media (max-width:760px), (max-width:980px) and (pointer:coarse){
       .records-page .record-format-section{margin-bottom:22px}
       .records-page .record-format-head h3{font-size:17px}
-      .records-page .record-triple{grid-template-columns:repeat(3,minmax(285px,1fr));gap:10px;min-width:875px}
-      .records-page .record-table .record-detail-lines{font-size:10px}
+      .records-page .record-triple-scroll{width:100%;min-width:0;max-width:100%;overflow:visible;padding-bottom:0}
+      .records-page .record-grid.record-stack .record-triple{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:100%;min-width:0;max-width:100%}
+      .records-page .record-card{box-sizing:border-box;width:100%;min-width:0;max-width:100%}
+      .records-page .record-grid .record-swipe{display:none}
+      .records-page .record-scroll{width:100%;min-width:0;max-width:100%;overflow:visible}
+      .records-page .record-triple .record-table{table-layout:fixed;width:100%;min-width:0;max-width:100%;font-size:12px}
+      .records-page .record-triple .record-table :is(th,td){padding:8px 5px;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:normal}
+      .records-page .record-triple .record-table th{font-size:11px;line-height:1.35}
+      .records-page .record-triple .record-table .record-rank{width:40px;min-width:0;font-size:11px;white-space:nowrap}
+      .records-page .record-triple .record-table thead th:nth-child(3){width:27%}
+      .records-page .record-triple .record-table.record-table-with-detail thead th:nth-child(3){width:23%}
+      .records-page .record-triple .record-table.record-table-with-detail thead th:nth-child(4){width:40%}
+      .records-page .record-triple .record-table.record-table-numeric-detail thead th:nth-child(3){width:25%}
+      .records-page .record-triple .record-table.record-table-numeric-detail thead th:nth-child(4){width:24%}
+      .records-page .record-triple .record-table .record-value{font-size:13px;white-space:normal;overflow-wrap:anywhere}
+      .records-page .record-triple .record-table .record-detail{min-width:0;font-size:11px}
+      .records-page .record-triple .record-table .record-detail-lines{min-width:0;font-size:11px}
+      .records-page .record-streaks .record-table .record-detail-line{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+      .records-page .record-streaks .record-event-date{white-space:normal;overflow-wrap:anywhere}
+      .records-page .record-medal-name{max-width:100%;overflow-wrap:anywhere}
+      .records-page .record-medal-event-date{white-space:normal;overflow-wrap:anywhere}
+      .records-page .record-medal-events li{grid-template-columns:minmax(0,1fr) minmax(0,42%)}
+      .records-page .record-card-head{min-width:0;flex-wrap:wrap}
+      .records-page .record-card-head h3{min-width:0;overflow-wrap:anywhere}
+      .records-page .record-card-head.record-head-with-note{flex-wrap:wrap;gap:4px 8px}
+      .records-page .record-card-head.record-head-with-note h3{flex:0 1 auto;white-space:normal}
+      .records-page .record-card-note{flex:0 1 auto;min-width:0;white-space:normal;overflow-wrap:anywhere}
+      /* The six-column points dialog is compact, rather than horizontally clipped. */
+      .records-page .points-dialog .points-all{table-layout:fixed;width:100%;min-width:0;max-width:100%;font-size:11px}
+      .records-page .points-dialog .points-all :is(th,td){padding:8px 3px;white-space:normal;overflow-wrap:anywhere;font-size:11px}
+    }
+    @media(max-width:360px){
+      .records-page .record-triple .record-table :is(th,td){padding-left:4px;padding-right:4px}
+      .records-page .record-triple .record-table .record-rank{width:34px}
+      .records-page .record-triple .record-table .record-value{font-size:12px}
     }
   </style>
 </head>
@@ -240,10 +275,12 @@
 
 </div></dialog>
   <footer>
-    <div>フレンドコードを変えて潜伏参加したプレイヤーは、別々に集計される可能性があります。MKB大会は順位の公開状況により正確でない場合があります。Player NameはMKC登録名に基づいています。</div>
+    <div>フレンドコードを変えて潜伏参加したプレイヤーは、別々に集計される可能性があります。<br>
+      MKB大会は順位の公開状況により正確でない場合があります。<br>
+      Player NameはMKC登録名に基づいています。</div>
     <div>本サイトは有志による非公式のランキングサイトです。MKCentralおよびMKBとは関係なく、両団体の運営・公認・協賛によるものではありません。</div>
   </footer>
 </main>
-<script src="records.js?v=13" defer></script>
+<script src="records.js?v=15" defer></script>
 </body>
 </html>
