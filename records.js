@@ -1,6 +1,6 @@
 'use strict';
 
-/* MKW historical records, v16.0. Uses only ranking.json; no external calculation services. */
+/* MKW historical records, v19.0. Uses only ranking.json; no external calculation services. */
 const MKWRecords = (() => {
   const MODES = ['all', 'FFA', '2v2', '3v3', '4v4', '6v6'];
   const SIZE = {FFA:1, '2v2':2, '3v3':3, '4v4':4, '6v6':6};
@@ -262,13 +262,24 @@ const MKWRecords = (() => {
       (a,b)=>b.numerator*a.played-a.numerator*b.played,
       (a,b)=>a.numerator*b.played===b.numerator*a.played);
   }
-  // Initial display shows at most twelve; a control exposes other records tied at the boundary.
-  function visibleAndTies(rows) {
-    const initial=rows.slice(0,TOP_N);
-    const last=initial[initial.length-1];
-    return {initial,extra:last?rows.slice(TOP_N).filter(r=>r.rank===last.rank):[]};
+  // A player must have a confirmed first place in EVERY individual format.
+  // The all-format stats already use the existing medal rules, including tied winners.
+  // Use sourceIndex instead of display name so different players cannot be conflated.
+  function allFormatChampionIds(allPlayerStats) {
+    return new Set(allPlayerStats.filter(r=>{
+      const formats=new Set(r.medalEvents.gold.map(e=>e.mode));
+      return MODES.slice(1).every(mode=>formats.has(mode));
+    }).map(r=>r.sourceIndex));
   }
-  return {MODES,SIZE,TOP_N,DAY,WEEK,WINDOW,parseDate,dateLabel,prepare,compute,rankValue,rankRate,visibleAndTies,medal,isFinalist,resultParts};
+  // Keep the first twelve, plus explicitly included records in their true rank order.
+  // Additional players tied at the original 12th-place boundary remain expandable.
+  function visibleAndTies(rows,include=()=>false) {
+    const last=rows[Math.min(TOP_N,rows.length)-1];
+    const initial=rows.filter((r,i)=>i<TOP_N||include(r));
+    const included=new Set(initial);
+    return {initial,extra:last?rows.slice(TOP_N).filter(r=>r.rank===last.rank&&!included.has(r)):[]};
+  }
+  return {MODES,SIZE,TOP_N,DAY,WEEK,WINDOW,parseDate,dateLabel,prepare,compute,rankValue,rankRate,visibleAndTies,allFormatChampionIds,medal,isFinalist,resultParts};
 })();
 
 /* Player analysis — browser-side equivalent of the supplied Python generator. */
@@ -473,6 +484,7 @@ if(typeof document!=='undefined') {
     }
     const modeName=mode=>mode==='all'?'全形式':mode;
     let report=null, rawData=null, category='medals';
+    let grandSlamIds=new Set();
     const tabs=[...document.querySelectorAll('.record-tab')];
     const tabKeys=new Set(tabs.map(b=>b.dataset.category));
     const tabFromHash=()=>{const key=window.location.hash.slice(1);return tabKeys.has(key)?key:'medals';};
@@ -522,7 +534,7 @@ if(typeof document!=='undefined') {
     function status(text){$('record-status').textContent=text;$('record-status').hidden=!text;}
     function alert(text){$('record-alert').textContent=text;$('record-alert').hidden=!text;}
     let eventListId=0;
-    function card({title,kind='プレイヤー',accent='blue',rows,valueHeading='Record',format=r=>num(r.value),detailHeading=null,detail=null,extraClass='',detailNumeric=false,note='',eventsFor=null,showPoints=false}){
+    function card({title,kind='プレイヤー',accent='blue',rows,valueHeading='Record',format=r=>num(r.value),detailHeading=null,detail=null,extraClass='',detailNumeric=false,note='',eventsFor=null,showPoints=false,showGrandSlam=false}){
       const section=element('article','record-card '+extraClass);
       section.dataset.accent=accent;
       const head=element('div','record-card-head'+(note?' record-head-with-note':''));
@@ -546,7 +558,7 @@ if(typeof document!=='undefined') {
       if(detailHeading) hr.append(element('th',detailNumeric?'num':'',detailHeading));
       thead.append(hr);
       const tbody=element('tbody');
-      const {initial,extra}=visibleAndTies(rows);
+      const {initial,extra}=visibleAndTies(rows,r=>showGrandSlam&&grandSlamIds.has(r.sourceIndex));
       function row(r,i){
         const tr=element('tr',(r.rank===1?'record-first':'')+(eventsFor?' record-main-row'+(i%2?' record-alt-row':''):''));
         const name=element('td','record-name');
@@ -555,6 +567,15 @@ if(typeof document!=='undefined') {
           const button=element('button','record-medal-name',r.name);
           button.type='button';
           button.setAttribute('aria-expanded','false');
+          // The star follows the whole name/expand button, including its triangle.
+          name.append(button);
+          if(showGrandSlam&&grandSlamIds.has(r.sourceIndex)){
+            const star=element('span','record-grand-slam-star','☆');
+            star.title='全形式制覇（FFA・2v2・3v3・4v4・6v6）';
+            star.setAttribute('role','img');
+            star.setAttribute('aria-label','全形式制覇');
+            name.append(star);
+          }
           expandedRow=element('tr','record-medal-detail');
           const id='record-medal-events-'+(++eventListId);
           expandedRow.id=id;
@@ -575,7 +596,6 @@ if(typeof document!=='undefined') {
             expandedRow.hidden=opened;
             button.setAttribute('aria-expanded',String(!opened));
           });
-          name.append(button);
         } else {name.textContent=r.name;}
         tr.append(element('td','record-rank',r.rank),name,element('td','record-value',format(r)));
         if(detailHeading){
@@ -587,15 +607,27 @@ if(typeof document!=='undefined') {
         }
         return expandedRow?[tr,expandedRow]:[tr];
       }
-      initial.forEach((r,i)=>tbody.append(...row(r,i)));
+      // Reinsert tied rows in their true rank order, not after any forced-in
+      // Grand Slam players. Reusing nodes preserves opened tournament details.
+      const initialSet=new Set(initial),extraSet=new Set(extra),rowNodes=new Map();
+      function renderRows(showTies){
+        const displayed=rows.filter(r=>initialSet.has(r)||(showTies&&extraSet.has(r)));
+        const nodes=displayed.flatMap((r,i)=>{
+          if(!rowNodes.has(r))rowNodes.set(r,row(r,i));
+          const group=rowNodes.get(r);
+          if(eventsFor)group[0].classList.toggle('record-alt-row',i%2===1);
+          return group;
+        });
+        tbody.replaceChildren(...nodes);
+      }
+      renderRows(false);
       table.append(thead,tbody);scroll.append(table);section.append(scroll);
       if(extra.length){
         const more=element('button','record-expand','12番目と同率の'+extra.length+'件を表示');
         more.type='button';more.setAttribute('aria-expanded','false');
-        const extraRows=extra.flatMap((r,i)=>row(r,initial.length+i));
         more.addEventListener('click',()=>{
           const open=more.getAttribute('aria-expanded')==='true';
-          if(open)extraRows.forEach(tr=>tr.remove());else tbody.append(...extraRows);
+          renderRows(!open);
           more.setAttribute('aria-expanded',String(!open));
           more.textContent=open?'12番目と同率の'+extra.length+'件を表示':'同率の追加表示を閉じる';
         });
@@ -604,7 +636,12 @@ if(typeof document!=='undefined') {
       return section;
     }
     const fromStat=(rows,key)=>rankValue(rows.map(r=>({...r,value:r[key]})));
-    const countCard=(title,rows,key,accent,kind='プレイヤー')=>card({title,kind,accent,rows:fromStat(rows,key),valueHeading:'回数',format:r=>num(r.value)+'回',extraClass:'record-medal-card',eventsFor:r=>r.medalEvents[key]});
+    const countCard=(title,rows,key,accent,kind='プレイヤー')=>{
+      const showGrandSlam=key==='gold'&&kind==='プレイヤー';
+      return card({title,kind,accent,rows:fromStat(rows,key),valueHeading:'回数',format:r=>num(r.value)+'回',
+        extraClass:'record-medal-card',eventsFor:r=>r.medalEvents[key],showGrandSlam,
+        note:showGrandSlam?'※ ☆マークは全形式制覇Player':''});
+    };
     function ongoingDetail(text,ongoing) {
       const el=element('span','',text);
       if(ongoing) el.append(element('span','record-ongoing','継続中'));
@@ -841,6 +878,7 @@ if(typeof document!=='undefined') {
         if(!res.ok)throw new Error('HTTP '+res.status);
         rawData=await res.json();
         report=MKWRecords.compute(rawData);
+        grandSlamIds=MKWRecords.allFormatChampionIds(report.medals.all.players);
         $('record-events').textContent=num(report.model.events.length)+'大会';
         $('record-players').textContent=num(report.model.players.length)+'名';
         $('record-teams').textContent=report.model.teamMissing?'—':num(report.model.teams.length)+'チーム';

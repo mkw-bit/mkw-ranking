@@ -143,6 +143,9 @@
     .records-page .record-medal-name{font:inherit;color:inherit;font-weight:inherit;text-align:left;border:0;background:transparent;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:#8fa9c7;text-underline-offset:3px;overflow-wrap:anywhere}
     .records-page .record-medal-name::after{content:" ▸";color:#52759e;font-size:11px;white-space:nowrap}
     .records-page .record-medal-name[aria-expanded="true"]::after{content:" ▾"}
+    /* All five modes won: mark the actual player name, not the rank. */
+    .records-page .record-grand-slam-star{display:inline-block;margin-left:5px;vertical-align:baseline;line-height:1;color:#a16a12;font-size:1em;font-weight:800;text-decoration:none}
+
     .records-page .record-medal-name:hover{color:#214e92}
     .records-page .record-medal-card .record-table tbody tr.record-main-row{background:#fff}
     .records-page .record-medal-card .record-table tbody tr.record-main-row.record-alt-row{background:#f9fbfd}
@@ -286,6 +289,6 @@
     <div>本サイトは有志による非公式のランキングサイトです。MKCentralおよびMKBとは関係なく、両団体の運営・公認・協賛によるものではありません。</div>
   </footer>
 </main>
-<script src="records.js?v=16" defer></script>
+<script src="records.js?v=19" defer></script>
 </body>
 </html>
