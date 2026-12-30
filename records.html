@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <!-- 既存ランキングページと共通のアクセス解析 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-MQRLZTSP1G"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-MQRLZTSP1G');
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MKW 24p非公式大規模大会の歴代記録。大会出場数、獲得Points、決勝進出率、優勝・準優勝・3位回数、連覇、52週ランキング1位週数など。">
+  <title>MKW 24p 大規模大会 歴代記録</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" sizes="48x48" href="./favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.json">
+  <style>
+    /* Existing style.css remains unchanged. All record-specific rules are scoped. */
+    .records-page{--record-blue:#214e92}
+    .records-page .record-header{align-items:center;gap:18px}
+    .records-page .record-nav{display:flex;gap:6px;align-items:center;flex-shrink:0}
+    .records-page .record-nav a{color:#cbdaf1;text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.045em;padding:10px 14px;border-radius:7px}
+    .records-page .record-nav a[aria-current="page"]{background:#ffffff20;color:white;border:1px solid #ffffff35}
+    .records-page .record-nav a:not([aria-current]):hover{background:#ffffff12;color:#fff}
+    .records-page .record-summary{display:flex;gap:8px 22px;flex-wrap:wrap;align-items:center;padding:0 2px;font-size:12px;color:var(--muted,#65758b);margin:0 0 15px}
+    .records-page .record-summary strong{color:var(--fg,#1b2638);font-size:14px}
+    body.records-page{overflow-x:clip;overflow-y:visible}
+    .records-page .record-sticky-nav{position:sticky;top:0;z-index:30;background:var(--bg,#f5f7fb);padding:5px 0 7px}
+    .records-page .record-format-jumps{display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:8px 0 0}
+    .records-page .record-format-jump,.records-page .record-points-button{appearance:none;border:1px solid #c9d6e8;background:#fff;color:#315fa8;font:inherit;font-size:12px;font-weight:700;border-radius:6px;padding:7px 13px;cursor:pointer;white-space:nowrap}
+    .records-page .record-format-jump:hover,.records-page .record-points-button:hover{border-color:#86a6d3;background:#edf4ff}
+    .records-page .record-points-button{font-size:11px;padding:5px 9px;flex-shrink:0}
+    .records-page .record-tabs{display:flex;gap:4px;padding:5px;background:#e8edf5;border:1px solid var(--line,#dfe5ee);border-radius:10px}
+    .records-page .record-tab{flex:1;min-width:0;appearance:none;border:1px solid transparent;background:transparent;color:#4a5d78;font:inherit;font-size:14px;font-weight:700;padding:12px 8px;border-radius:7px;cursor:pointer;text-align:center}
+    .records-page .record-tab{overflow-wrap:anywhere}
+    .records-page .record-player-controls{display:grid;grid-template-columns:minmax(150px,0.75fr) minmax(160px,1fr) minmax(250px,1.5fr) auto;gap:12px;align-items:end;padding:14px 16px;border:1px solid var(--line,#dfe5ee);border-radius:10px;background:#fff;margin-bottom:12px}
+    .records-page .record-player-controls label{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:12px;font-weight:650;color:#476185}
+    .records-page .record-player-controls select,.records-page .record-player-controls input{min-width:0;width:100%}
+    .records-page .record-player-buttons{display:flex;align-items:center;gap:8px}
+    .records-page .record-player-action{border:1px solid #214e92;border-radius:7px;background:#214e92;color:#fff;font:inherit;font-size:13px;font-weight:700;white-space:nowrap;padding:9px 13px;height:40px;cursor:pointer}
+    .records-page .record-player-action:hover{background:#315fa8}
+    .records-page .record-player-action:disabled{opacity:.45;cursor:default}
+    .records-page .record-player-zoom{display:none;border-color:#c9d6e8;color:#315fa8;background:#fff}
+    .records-page .record-player-zoom:hover{background:#edf4ff}
+    .records-page .record-player-status{font-size:12px;color:var(--muted,#65758b);margin:5px 1px 10px;line-height:1.6}
+    .records-page .record-player-canvas-scroll{overflow-x:auto;width:min(100%,1120px,max(420px,calc(150dvh - 405px)));max-width:100%;margin-inline:auto;border-radius:9px;background:#101d36;overscroll-behavior-x:contain}
+    .records-page .record-player-canvas{display:block;width:100%;height:auto;aspect-ratio:3/2}
+    .records-page .record-player-canvas-scroll.is-zoomed canvas{width:max(100%,1000px);max-width:none}
+    @media(max-width:980px){
+      .records-page .record-player-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .records-page .record-player-zoom{display:inline-block}
+    }
+    @media(max-width:520px){
+      .records-page .record-player-controls{grid-template-columns:1fr;gap:8px;padding:12px}
+      .records-page .record-player-buttons{justify-content:flex-end}
+    }
+    .records-page .record-tab[aria-selected="true"]{background:#fff;border-color:#ccd8e9;color:var(--record-blue);box-shadow:0 1px 3px #15263e10}
+    .records-page :is(button,a,select):focus-visible{outline:2px solid #3679dd;outline-offset:3px}
+    .records-page #record-panel{margin-top:18px}
+    .records-page footer{line-height:1.6}
+    .records-page footer div+div{margin-top:3px}
+    .records-page [hidden]{display:none!important}
+    .records-page .record-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+    .records-page .record-card{background:#fff;border:1px solid var(--line,#dfe5ee);border-radius:11px;overflow:hidden;min-width:0;box-shadow:0 2px 6px #18304f05}
+    .records-page .record-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:15px 17px;border-bottom:1px solid #dfe5ee}
+    .records-page .record-card-head h3{font-size:16px;line-height:1.4;margin:0;color:#243f64}
+    .records-page .record-card-head .record-unit{font-size:11px;color:#65758b;white-space:nowrap}
+    .records-page .record-card[data-accent="gold"] .record-card-head{border-top:3px solid #d6a330}
+    .records-page .record-card[data-accent="silver"] .record-card-head{border-top:3px solid #9aadc5}
+    .records-page .record-card[data-accent="bronze"] .record-card-head{border-top:3px solid #bf855e}
+    .records-page .record-card[data-accent="blue"] .record-card-head{border-top:3px solid #477fca}
+    .records-page .record-scroll{width:100%;overflow-x:auto}
+    .records-page .record-table{width:100%;min-width:0;table-layout:auto;font-size:13px}
+    .records-page .record-table th{position:static;white-space:nowrap;padding:9px 10px}
+    .records-page .record-table td{padding:9px 10px;vertical-align:middle;white-space:normal;line-height:1.45}
+    .records-page .record-table .record-rank{width:54px;font-weight:700;color:#687b95;text-align:center;white-space:nowrap}
+    .records-page .record-table .record-name{font-weight:650;min-width:80px;overflow-wrap:anywhere}
+    .records-page .record-table .record-value{font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:750;color:var(--record-blue);text-align:right}
+    .records-page .record-table th.num,.records-page .record-table td.num{text-align:right;white-space:nowrap}
+    .records-page .record-table .record-detail{font-size:11px;color:#65758b;min-width:112px;overflow-wrap:anywhere}
+    .records-page .record-table tbody tr:nth-child(even){background:#f9fbfd}
+    .records-page .record-table tbody tr.record-first{background:#fff8e5}
+    .records-page .record-table tbody tr.record-first .record-rank{color:#926515}
+    .records-page .record-table tbody tr:last-child td{border-bottom:0}
+    .records-page .record-card[data-accent="gold"] .record-value{color:#8a6014}
+    .records-page .record-card[data-accent="silver"] .record-value{color:#436b91}
+    .records-page .record-card[data-accent="bronze"] .record-value{color:#985b37}
+    .records-page .record-ongoing{display:inline-block;color:#28744d;font-size:10px;font-weight:700;margin-left:5px;white-space:nowrap}
+    .records-page .record-expand{display:block;width:100%;border:0;border-top:1px solid #e4eaf2;background:#f8faff;color:#315fa8;font:inherit;font-size:12px;font-weight:650;cursor:pointer;padding:11px;text-align:center}
+    .records-page .record-expand:hover{background:#edf3fb}
+    .records-page .record-empty{padding:25px;text-align:center;font-size:13px;color:#65758b;margin:0}
+    .records-page .record-alert{margin:16px 0;padding:12px 15px;background:#fff8e9;border:1px solid #ebd49a;border-radius:8px;color:#805518;font-size:13px;line-height:1.6}
+    @media(max-width:760px){
+      .records-page .record-header{align-items:flex-start;flex-direction:column;gap:12px}
+      .records-page .record-nav a{padding:8px 12px}
+      .records-page .record-grid{grid-template-columns:1fr;gap:12px}
+      .records-page .record-tabs{gap:2px;padding:4px}
+      .records-page .record-format-jumps{gap:4px;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;padding:7px 0 2px}
+      .records-page .record-format-jump{flex-shrink:0;padding:6px 9px;font-size:11px}
+      .records-page .record-tab{font-size:12px;padding:11px 4px}
+      .records-page .record-card-head{padding:13px 12px}
+      .records-page .record-table{font-size:12px}
+      .records-page .record-table td,.records-page .record-table th{padding:8px 7px}
+      .records-page .record-table .record-rank{width:40px}
+      .records-page .record-table .record-detail{min-width:83px;font-size:10px}
+      .records-page .record-table .record-value{font-size:14px}
+    }
+
+    /* Tournament, rate, and historical record tables stay in horizontal trios. */
+    .records-page .record-grid.record-stack{display:block}
+    .records-page .record-format-section{margin:0 0 28px;min-width:0}
+    .records-page .record-format-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px;padding:2px 0 8px;border-bottom:2px solid #c6d5e9}
+    .records-page .record-format-head h3{font-size:19px;margin:0;color:#243f64}
+    .records-page .record-format-head span{font-size:12px;color:var(--muted,#65758b);white-space:nowrap}
+    .records-page .record-medals .record-format-head{flex-wrap:wrap;gap:4px 12px}
+    .records-page .record-medals .record-format-head span{white-space:normal;text-align:right;line-height:1.5}
+    .records-page .record-triple-scroll{overflow-x:auto;max-width:100%;padding-bottom:3px;scrollbar-width:thin;overscroll-behavior-x:contain}
+    .records-page .record-triple{display:grid;grid-template-columns:repeat(3,minmax(285px,1fr));gap:12px;align-items:start;min-width:879px}
+    .records-page .record-triple .record-card-head{padding:13px 12px}
+    .records-page .record-triple .record-card-head h3{font-size:15px}
+    .records-page .record-triple .record-table th,.records-page .record-triple .record-table td{padding-left:9px;padding-right:9px}
+    .records-page .record-swipe{display:none;margin:2px 0 7px;font-size:11px;color:#315fa8}
+    .records-page .record-detail-lines{display:flex;flex-direction:column;gap:4px;line-height:1.5}
+    .records-page .record-detail-lines span{overflow-wrap:anywhere}
+    .records-page .record-detail-line{display:block}
+    .records-page .record-detail-line+.record-detail-line{border-top:1px solid #e9eef5;padding-top:4px}
+    .records-page .record-medals .record-triple{grid-template-columns:minmax(320px,1fr) minmax(320px,1fr) minmax(465px,1.15fr);min-width:1129px}
+    .records-page .record-ranking .record-triple{grid-template-columns:repeat(3,minmax(370px,1fr));min-width:1134px}
+    .records-page .record-teams .record-triple{grid-template-columns:minmax(370px,1fr) minmax(370px,1fr) minmax(465px,1.15fr);min-width:1229px}
+    @media(max-width:1270px){
+      .records-page .record-teams .record-swipe{display:block}
+    }
+    .records-page .record-streaks .record-triple{grid-template-columns:repeat(3,minmax(465px,1fr));min-width:1419px}
+    .records-page .record-streaks .record-table .record-rank{width:40px}
+    .records-page .record-card-note{margin:0;flex-shrink:0;white-space:nowrap;color:#65758b;font-size:10px;line-height:1.35}
+    .records-page .record-medals .record-card-head h3{min-width:0;flex:1;overflow-wrap:anywhere}
+    .records-page .record-card-head.record-head-with-note{flex-wrap:nowrap;align-items:baseline;justify-content:flex-start;gap:6px}
+    .records-page .record-card-head.record-head-with-note h3{flex:0 0 auto;white-space:nowrap;font-size:14px}
+    .records-page .record-card-head.record-head-with-note .record-unit{margin-left:auto}
+    .records-page .record-medal-name{font:inherit;color:inherit;font-weight:inherit;text-align:left;border:0;background:transparent;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:#8fa9c7;text-underline-offset:3px;overflow-wrap:anywhere}
+    .records-page .record-medal-name::after{content:" ▸";color:#52759e;font-size:11px;white-space:nowrap}
+    .records-page .record-medal-name[aria-expanded="true"]::after{content:" ▾"}
+    .records-page .record-medal-name:hover{color:#214e92}
+    .records-page .record-medal-card .record-table tbody tr.record-main-row{background:#fff}
+    .records-page .record-medal-card .record-table tbody tr.record-main-row.record-alt-row{background:#f9fbfd}
+    .records-page .record-medal-card .record-table tbody tr.record-main-row.record-first{background:#fff8e5}
+    .records-page .record-medal-card .record-table .record-medal-detail>td{background:#f1f5fa;padding:10px 12px 10px 16px}
+    .records-page .record-medal-events{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+    .records-page .record-medal-events li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:baseline;color:#243f64;font-size:12px;line-height:1.5}
+    .records-page .record-medal-event-name{overflow-wrap:anywhere}
+    .records-page .record-medal-event-date{color:#65758b;text-align:right;white-space:nowrap;font-size:11px;font-variant-numeric:tabular-nums}
+    @media(max-width:1455px){
+      .records-page .record-streaks .record-swipe{display:block}
+    }
+    .records-page .record-streaks .record-table th:last-child{text-align:left}
+    .records-page .record-streaks .record-table .record-detail{min-width:250px;text-align:left}
+    .records-page .record-streaks .record-detail-line{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:4px 10px}
+    .records-page .record-streaks .record-event-name{overflow-wrap:anywhere;text-align:left}
+    .records-page .record-streaks .record-event-date{white-space:nowrap;text-align:left;font-variant-numeric:tabular-nums;color:#65758b}
+    .records-page .record-streaks .record-event-name .record-ongoing{display:block;margin-left:0}
+    @media(max-width:1180px){
+      .records-page .record-ranking .record-swipe{display:block}
+    }
+    @media(max-width:1170px){
+      .records-page .record-medals .record-swipe{display:block}
+    }
+    @media(max-width:920px){
+      .records-page .record-swipe{display:block}
+    }
+    @media(max-width:760px){
+      .records-page .record-format-section{margin-bottom:22px}
+      .records-page .record-format-head h3{font-size:17px}
+      .records-page .record-triple{grid-template-columns:repeat(3,minmax(285px,1fr));gap:10px;min-width:875px}
+      .records-page .record-table .record-detail-lines{font-size:10px}
+    }
+  </style>
+</head>
+<body class="records-page">
+<header>
+  <div class="container head record-header">
+    <div>
+      <p class="eyebrow">MKW · Tournament Records</p>
+      <h1>MKW 24p 大規模大会 歴代記録</h1>
+    </div>
+    <nav class="record-nav" aria-label="ページ切替">
+      <a href="./index.html">RANKING</a>
+      <a href="./records.html" aria-current="page">RECORDS</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <p class="record-summary"><span>対象大会 <strong id="record-events">—</strong></span><span>対象プレイヤー <strong id="record-players">—</strong></span><span>対象チーム <strong id="record-teams">—</strong></span><span id="record-updated">データ更新：—</span></p>
+  <div id="record-nav-anchor" aria-hidden="true"></div>
+  <div id="record-sticky-nav" class="record-sticky-nav">
+  <nav class="record-tabs" role="tablist" aria-label="記録種別">
+    <button class="record-tab" id="tab-medals" type="button" role="tab" data-category="medals" aria-controls="record-panel" aria-selected="true">大会成績</button>
+    <button class="record-tab" id="tab-streaks" type="button" role="tab" data-category="streaks" aria-controls="record-panel" aria-selected="false" tabindex="-1">連覇記録</button>
+    <button class="record-tab" id="tab-ranking" type="button" role="tab" data-category="ranking" aria-controls="record-panel" aria-selected="false" tabindex="-1">ランキング記録</button>
+    <button class="record-tab" id="tab-teams" type="button" role="tab" data-category="teams" aria-controls="record-panel" aria-selected="false" tabindex="-1">6v6チーム成績</button>
+    <button class="record-tab" id="tab-player" type="button" role="tab" data-category="player" aria-controls="record-panel" aria-selected="false" tabindex="-1">個人成績解析</button>
+  </nav>
+  <nav id="record-format-jumps" class="record-format-jumps" aria-label="大会形式へ移動">
+    <button type="button" class="record-format-jump" id="jump-all" data-mode="all">全形式</button>
+    <button type="button" class="record-format-jump" id="jump-FFA" data-mode="FFA">FFA</button>
+    <button type="button" class="record-format-jump" id="jump-2v2" data-mode="2v2">2v2</button>
+    <button type="button" class="record-format-jump" id="jump-3v3" data-mode="3v3">3v3</button>
+    <button type="button" class="record-format-jump" id="jump-4v4" data-mode="4v4">4v4</button>
+    <button type="button" class="record-format-jump" id="jump-6v6" data-mode="6v6">6v6</button>
+  </nav>
+  </div>
+  <section id="record-panel" role="tabpanel" aria-labelledby="tab-medals">
+    <p id="record-status" class="status" role="status" aria-live="polite">データを読み込んでいます…</p>
+    <div id="record-alert" class="record-alert" role="alert" hidden></div>
+    <div id="record-grid" class="record-grid"></div>
+    <div id="record-player-panel" hidden>
+      <div class="record-player-controls" aria-label="個人成績解析の条件">
+        <label for="player-period">集計期間<select id="player-period"></select></label>
+        <label for="player-search">プレイヤー名で検索<input id="player-search" type="search" autocomplete="off" placeholder="名前を入力"></label>
+        <label for="player-select">プレイヤー<select id="player-select"></select></label>
+        <div class="record-player-buttons">
+          <button type="button" class="record-player-action record-player-zoom" id="player-zoom" aria-pressed="false">画像を拡大</button>
+          <button type="button" class="record-player-action" id="player-download" disabled>PNG画像を保存</button>
+        </div>
+      </div>
+      <p id="player-analysis-status" class="record-player-status" role="status" aria-live="polite" hidden></p>
+      <div id="player-canvas-scroll" class="record-player-canvas-scroll" role="region" aria-label="個人成績画像" tabindex="0" hidden>
+        <canvas id="player-canvas" class="record-player-canvas" width="1500" height="1000" role="img" aria-label="個人成績解析画像"></canvas>
+      </div>
+    </div>
+  </section>
+    <noscript><p class="record-alert">JavaScriptを有効にしてください。</p></noscript>
+  <dialog id="points-dialog" class="points-dialog" aria-labelledby="points-head">
+<div class="points-dialog-header"><h2 id="points-head">Points配点表</h2><button id="close-points" type="button" class="points-close" aria-label="配点表を閉じる">×</button></div>
+<div class="points-dialog-content">
+<p>このサイト独自の配点です。<a href="https://www.atptour.com/en/rankings/rankings-faq" target="_blank" rel="noopener noreferrer">ATP Tourのランキング制度</a>を参考に、獲得ポイントを直近52週で集計する仕組みを採用しています。<strong>ATP公式の配点・公式ランキングではありません。</strong> 決勝24人相当の総配点17,280ptを各形式に配分し、チーム戦では対応するFFA順位帯の平均点を採用しています。</p>
+<div id="points-table" class="points-table"></div>
+
+</div></dialog>
+  <footer>
+    <div>フレンドコードを変えて潜伏参加したプレイヤーは、別々に集計される可能性があります。MKB大会は順位の公開状況により正確でない場合があります。Player NameはMKC登録名に基づいています。</div>
+    <div>本サイトは有志による非公式のランキングサイトです。MKCentralおよびMKBとは関係なく、両団体の運営・公認・協賛によるものではありません。</div>
+  </footer>
+</main>
+<script src="records.js?v=13" defer></script>
+</body>
+</html>
