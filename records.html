@@ -27,6 +27,20 @@
     .records-page .record-nav a:not([aria-current]):hover{background:#ffffff12;color:#fff}
     .records-page .record-summary{display:flex;gap:8px 22px;flex-wrap:wrap;align-items:center;padding:0 2px;font-size:12px;color:var(--muted,#65758b);margin:0 0 15px}
     .records-page .record-summary strong{color:var(--fg,#1b2638);font-size:14px}
+    .records-page .record-rules-button{appearance:none;border:1px solid #c9d6e8;border-radius:6px;background:#fff;color:#315fa8;font:inherit;font-size:12px;font-weight:700;padding:7px 13px;cursor:pointer;white-space:nowrap;margin-left:auto}
+    .records-page .record-rules-button:hover{border-color:#86a6d3;background:#edf4ff}
+    .records-page .record-rules-dialog{width:min(710px,calc(100vw - 28px))}
+    .records-page .record-rules-content dl{margin:0}
+    .records-page .record-rules-content dt{font-weight:750;color:#243f64;margin:15px 0 4px}
+    .records-page .record-rules-content dt:first-child{margin-top:0}
+    .records-page .record-rules-content dd{margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid #e4eaf2}
+    .records-page .record-rules-content dd:last-child{border-bottom:0;padding-bottom:0;margin-bottom:0}
+    .records-page footer a{color:#315fa8;text-underline-offset:2px}
+    .records-page footer strong{font-weight:700;color:var(--fg,#1b2638)}
+    @media(max-width:760px){
+      .records-page .record-rules-button{margin-left:0}
+      .records-page .record-rules-dialog{width:calc(100vw - 20px);max-width:calc(100vw - 20px)}
+    }
     body.records-page{overflow-x:clip;overflow-y:visible}
     .records-page .record-sticky-nav{position:sticky;top:0;z-index:30;background:var(--bg,#f5f7fb);padding:5px 0 7px}
     .records-page .record-format-jumps{display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:8px 0 0}
@@ -235,7 +249,7 @@
   </div>
 </header>
 <main class="container">
-  <p class="record-summary"><span>対象大会 <strong id="record-events">—</strong></span><span>対象プレイヤー <strong id="record-players">—</strong></span><span>対象チーム <strong id="record-teams">—</strong></span><span id="record-updated">データ更新：—</span></p>
+  <p class="record-summary"><span>対象大会 <strong id="record-events">—</strong></span><span>対象プレイヤー <strong id="record-players">—</strong></span><span>対象チーム <strong id="record-teams">—</strong></span><span id="record-updated">データ更新：—</span><button id="open-rules" type="button" class="record-rules-button" aria-haspopup="dialog" aria-controls="rules-dialog">集計ルール</button></p>
   <div id="record-nav-anchor" aria-hidden="true"></div>
   <div id="record-sticky-nav" class="record-sticky-nav">
   <nav class="record-tabs" role="tablist" aria-label="記録種別">
@@ -268,6 +282,7 @@
           <button type="button" class="record-player-action" id="player-download" disabled>PNG画像を保存</button>
         </div>
       </div>
+      <p class="record-player-status">※ 検索・画像生成の対象は、各集計期間の全形式ランキング上位300位までです（300位同率を含む）。</p>
       <p id="player-analysis-status" class="record-player-status" role="status" aria-live="polite" hidden></p>
       <div id="player-canvas-scroll" class="record-player-canvas-scroll" role="region" aria-label="個人成績画像" tabindex="0" hidden>
         <canvas id="player-canvas" class="record-player-canvas" width="1500" height="1000" role="img" aria-label="個人成績解析画像"></canvas>
@@ -282,13 +297,44 @@
 <div id="points-table" class="points-table"></div>
 
 </div></dialog>
+  <dialog id="rules-dialog" class="points-dialog record-rules-dialog" aria-labelledby="rules-head">
+    <div class="points-dialog-header">
+      <h2 id="rules-head">集計ルール</h2>
+      <button id="close-rules" type="button" class="points-close" aria-label="集計ルールを閉じる">×</button>
+    </div>
+    <div class="points-dialog-content record-rules-content">
+      <dl>
+        <dt>集計対象・大会成績</dt>
+        <dd>本サイトが対象とする24p非公式大規模大会を全期間で集計します。形式別の記録は該当する形式の大会のみを集計します。獲得Pointsは本サイト独自の配点に基づきます。不参加・成績未確定の大会は出場数や入賞回数には含めません。</dd>
+        <dt>決勝進出率</dt>
+        <dd>決勝進出回数 ÷ 大会出場数 × 100。各形式の対象大会の70%以上に出場したプレイヤー・チームを対象とし、必要出場数の端数は切り上げます。決勝進出率0%は表示しません。</dd>
+        <dt>優勝・準優勝・3位回数／全形式制覇</dt>
+        <dd>大会の記録上の順位に基づき集計します。同順位の場合も該当する各プレイヤー・チームに加算します。FFA、2v2、3v3、4v4、6v6のすべてで優勝したプレイヤーを全形式制覇（☆）とし、優勝回数の表では上位12件の対象外でも表示します。</dd>
+        <dt>連覇記録</dt>
+        <dd>対象大会を開催開始日順に並べ、連続して優勝した回数を集計します。不参加を含め、優勝しなかった大会で連覇は途切れます。形式別では同じ形式の大会のみを対象とします。6v6の形式別連覇はチーム単位で集計します。</dd>
+        <dt>52週Points</dt>
+        <dd>集計時点で終了済みの対象大会のうち、最も新しい大会の開始日を基準とする直近52週（364日未満）の大会のPointsを合計します。大会がない週は直前の大会時点のPointsを維持します。6v6チームの52週記録も全形式共通の基準日で計算します。</dd>
+        <dt>通算1位週数・最長連続1位週数</dt>
+        <dd>各週の月曜日時点の52週Pointsランキングで1位の週を集計します。同率1位はすべての該当プレイヤー・チームに1週を加算します。データ更新日までの記録です。</dd>
+        <dt>歴代最高52週Points</dt>
+        <dd>終了した対象大会ごと（終了日が同じ大会はまとめて）の52週Pointsを過去に遡って計算し、その最高値を集計します。</dd>
+        <dt>6v6チーム成績</dt>
+        <dd>6v6大会の記録をチーム単位で集計します。個人の大会成績とは別の記録として扱います。</dd>
+        <dt>表示順位・個人成績解析</dt>
+        <dd>各記録は原則として上位12件を表示し、12件目と同率の記録は追加表示できます。個人成績解析の検索・画像生成は、選択した集計期間の全形式ランキング上位300位まで（300位同率を含む）が対象です。</dd>
+      </dl>
+    </div>
+  </dialog>
   <footer>
     <div>フレンドコードを変えて潜伏参加したプレイヤーは、別々に集計される可能性があります。<br>
       MKB大会は順位の公開状況により正確でない場合があります。<br>
       Player NameはMKCentral登録名に基づいています。</div>
+    <div><strong>本サイトのランキング・記録は対象大会の成績と独自の配点に基づくものであり、プレイヤーの純粋な実力を数値化したものではありません。</strong></div>
+    <div>本サイトでは、利用状況の把握とサイトの改善を目的としてGoogle Analyticsを利用しています。Cookie等を使用してアクセス情報を収集します。<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener noreferrer">Googleによるデータの利用について</a></div>
+    <div>記録・掲載内容の訂正依頼は、X（旧Twitter）の <a href="https://x.com/MKW24pRanking" target="_blank" rel="noopener noreferrer">@MKW24pRanking</a> のダイレクトメッセージ（DM）にて受け付けています。</div>
     <div>本サイトは有志による非公式のランキングサイトです。MKCentralおよびMKBとは関係なく、両団体の運営・公認・協賛によるものではありません。</div>
   </footer>
 </main>
-<script src="records.js?v=19" defer></script>
+<script src="records.js?v=20" defer></script>
 </body>
 </html>

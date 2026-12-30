@@ -1,6 +1,6 @@
 'use strict';
 
-/* MKW historical records, v19.0. Uses only ranking.json; no external calculation services. */
+/* MKW historical records, v20.0. Uses only ranking.json; no external calculation services. */
 const MKWRecords = (() => {
   const MODES = ['all', 'FFA', '2v2', '3v3', '4v4', '6v6'];
   const SIZE = {FFA:1, '2v2':2, '3v3':3, '4v4':4, '6v6':6};
@@ -518,6 +518,12 @@ if(typeof document!=='undefined') {
     renderPoints();
     $('close-points').addEventListener('click',()=>pointsDialog.close());
     pointsDialog.addEventListener('click',event=>{if(event.target===pointsDialog)pointsDialog.close();});
+
+    // Native modal: keyboard dismissal, focus trapping, and restoration.
+    const rulesDialog=$('rules-dialog');
+    $('open-rules').addEventListener('click',()=>{if(!rulesDialog.open)rulesDialog.showModal();});
+    $('close-rules').addEventListener('click',()=>rulesDialog.close());
+    rulesDialog.addEventListener('click',event=>{if(event.target===rulesDialog)rulesDialog.close();});
 
     // Scroll to the selected format, leaving the full sticky navigation visible.
     for(const mode of MODES){
