@@ -1,6 +1,6 @@
 'use strict';
 
-/* MKW historical records, v15.0. Uses only ranking.json; no external calculation services. */
+/* MKW historical records, v16.0. Uses only ranking.json; no external calculation services. */
 const MKWRecords = (() => {
   const MODES = ['all', 'FFA', '2v2', '3v3', '4v4', '6v6'];
   const SIZE = {FFA:1, '2v2':2, '3v3':3, '4v4':4, '6v6':6};

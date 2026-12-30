@@ -206,6 +206,11 @@
       .records-page .points-dialog .points-all{table-layout:fixed;width:100%;min-width:0;max-width:100%;font-size:11px}
       .records-page .points-dialog .points-all :is(th,td){padding:8px 3px;white-space:normal;overflow-wrap:anywhere;font-size:11px}
     }
+    /* v16: mobile portrait-only breaks; the same labels stay on one line on PC. */
+    @media(max-width:760px) and (orientation:portrait){
+      .records-page .record-tabs .record-tab{font-size:clamp(10px,2.8vw,12px);padding:10px 1px;line-height:1.35;overflow-wrap:normal}
+      .records-page .record-tab-part{display:block;white-space:nowrap}
+    }
     @media(max-width:360px){
       .records-page .record-triple .record-table :is(th,td){padding-left:4px;padding-right:4px}
       .records-page .record-triple .record-table .record-rank{width:34px}
@@ -233,9 +238,9 @@
   <nav class="record-tabs" role="tablist" aria-label="記録種別">
     <button class="record-tab" id="tab-medals" type="button" role="tab" data-category="medals" aria-controls="record-panel" aria-selected="true">大会成績</button>
     <button class="record-tab" id="tab-streaks" type="button" role="tab" data-category="streaks" aria-controls="record-panel" aria-selected="false" tabindex="-1">連覇記録</button>
-    <button class="record-tab" id="tab-ranking" type="button" role="tab" data-category="ranking" aria-controls="record-panel" aria-selected="false" tabindex="-1">ランキング記録</button>
-    <button class="record-tab" id="tab-teams" type="button" role="tab" data-category="teams" aria-controls="record-panel" aria-selected="false" tabindex="-1">6v6チーム成績</button>
-    <button class="record-tab" id="tab-player" type="button" role="tab" data-category="player" aria-controls="record-panel" aria-selected="false" tabindex="-1">個人成績解析</button>
+    <button class="record-tab" id="tab-ranking" type="button" role="tab" data-category="ranking" aria-controls="record-panel" aria-selected="false" tabindex="-1"><span class="record-tab-part">ランキング</span><span class="record-tab-part">記録</span></button>
+    <button class="record-tab" id="tab-teams" type="button" role="tab" data-category="teams" aria-controls="record-panel" aria-selected="false" tabindex="-1"><span class="record-tab-part">6v6チーム</span><span class="record-tab-part">成績</span></button>
+    <button class="record-tab" id="tab-player" type="button" role="tab" data-category="player" aria-controls="record-panel" aria-selected="false" tabindex="-1"><span class="record-tab-part">個人成績</span><span class="record-tab-part">解析</span></button>
   </nav>
   <nav id="record-format-jumps" class="record-format-jumps" aria-label="大会形式へ移動">
     <button type="button" class="record-format-jump" id="jump-all" data-mode="all">全形式</button>
@@ -277,10 +282,10 @@
   <footer>
     <div>フレンドコードを変えて潜伏参加したプレイヤーは、別々に集計される可能性があります。<br>
       MKB大会は順位の公開状況により正確でない場合があります。<br>
-      Player NameはMKC登録名に基づいています。</div>
+      Player NameはMKCentral登録名に基づいています。</div>
     <div>本サイトは有志による非公式のランキングサイトです。MKCentralおよびMKBとは関係なく、両団体の運営・公認・協賛によるものではありません。</div>
   </footer>
 </main>
-<script src="records.js?v=15" defer></script>
+<script src="records.js?v=16" defer></script>
 </body>
 </html>
