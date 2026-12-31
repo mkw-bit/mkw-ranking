@@ -59,9 +59,18 @@
     .records-page .record-player-action:disabled{opacity:.45;cursor:default}
     .records-page .record-player-zoom{display:none;border-color:#c9d6e8;color:#315fa8;background:#fff}
     .records-page .record-player-zoom:hover{background:#edf4ff}
+    .records-page .record-player-view{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:4px auto 12px}
+    .records-page .record-player-view button,.records-page .record-player-pagination button{appearance:none;border:1px solid #c9d6e8;border-radius:7px;background:white;color:#315fa8;font:inherit;font-size:13px;font-weight:700;padding:9px 16px;cursor:pointer;white-space:nowrap}
+    .records-page .record-player-view button[aria-pressed="true"]{background:#214e92;border-color:#214e92;color:white}
+    .records-page .record-player-view button[aria-pressed="false"]:hover,.records-page .record-player-pagination button:not(:disabled):hover{border-color:#86a6d3;background:#edf4ff}
+    .records-page .record-player-pagination{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:4px 0 10px;font-size:12px;color:#476185}
+    .records-page .record-player-pagination button{padding:6px 12px}
+    .records-page .record-player-pagination button:disabled{opacity:.45;cursor:default}
     .records-page .record-player-status{font-size:12px;color:var(--muted,#65758b);margin:5px 1px 10px;line-height:1.6}
     .records-page .record-player-canvas-scroll{overflow-x:auto;width:min(100%,1120px,max(420px,calc(150dvh - 405px)));max-width:100%;margin-inline:auto;border-radius:9px;background:#101d36;overscroll-behavior-x:contain}
     .records-page .record-player-canvas{display:block;width:100%;height:auto;aspect-ratio:3/2}
+    .records-page .record-player-canvas-scroll.is-results{width:min(100%,980px)}
+    .records-page .record-player-canvas-scroll.is-results .record-player-canvas{aspect-ratio:auto}
     .records-page .record-player-canvas-scroll.is-zoomed canvas{width:max(100%,1000px);max-width:none}
     @media(max-width:980px){
       .records-page .record-player-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -283,6 +292,15 @@
         </div>
       </div>
       <p class="record-player-status">※ 検索・画像生成の対象は、各集計期間の全形式ランキング上位300位までです（300位同率を含む）。</p>
+      <div class="record-player-view" role="group" aria-label="画像の種類">
+        <button id="player-view-radar" type="button" aria-pressed="true" aria-controls="player-canvas-scroll">レーダーチャート</button>
+        <button id="player-view-results" type="button" aria-pressed="false" aria-controls="player-canvas-scroll">大会結果一覧</button>
+      </div>
+      <div id="player-results-pages" class="record-player-pagination" hidden>
+        <button id="player-results-prev" type="button" aria-label="前の大会結果ページ">前へ</button>
+        <span id="player-results-page-label" aria-live="polite"></span>
+        <button id="player-results-next" type="button" aria-label="次の大会結果ページ">次へ</button>
+      </div>
       <p id="player-analysis-status" class="record-player-status" role="status" aria-live="polite" hidden></p>
       <div id="player-canvas-scroll" class="record-player-canvas-scroll" role="region" aria-label="個人成績画像" tabindex="0" hidden>
         <canvas id="player-canvas" class="record-player-canvas" width="1500" height="1000" role="img" aria-label="個人成績解析画像"></canvas>
@@ -321,7 +339,7 @@
         <dt>6v6チーム成績</dt>
         <dd>6v6大会の記録をチーム単位で集計します。個人の大会成績とは別の記録として扱います。</dd>
         <dt>表示順位・個人成績解析</dt>
-        <dd>各記録は原則として上位12件を表示し、12件目と同率の記録は追加表示できます。個人成績解析の検索・画像生成は、選択した集計期間の全形式ランキング上位300位まで（300位同率を含む）が対象です。</dd>
+        <dd>各記録は原則として上位12件を表示し、12件目と同率の記録は追加表示できます。個人成績解析の検索・画像生成は、選択した集計期間の全形式ランキング上位300位まで（300位同率を含む）が対象です。大会結果一覧は、選択した集計期間内の大会（欠場大会を含む）を開催日の新しい順に表示します。欠場はA（0 Points）と表示し、成績未確定の大会は一覧に含めません。</dd>
       </dl>
     </div>
   </dialog>
@@ -335,6 +353,6 @@
     <div>本サイトは有志による非公式のランキングサイトです。MKCentralおよびMKBとは関係なく、両団体の運営・公認・協賛によるものではありません。</div>
   </footer>
 </main>
-<script src="records.js?v=20" defer></script>
+<script src="records.js?v=27" defer></script>
 </body>
 </html>

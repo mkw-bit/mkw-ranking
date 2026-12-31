@@ -1,6 +1,6 @@
 'use strict';
 
-/* MKW historical records, v20.0. Uses only ranking.json; no external calculation services. */
+/* MKW historical records, v27.0. Uses only ranking.json; no external calculation services. */
 const MKWRecords = (() => {
   const MODES = ['all', 'FFA', '2v2', '3v3', '4v4', '6v6'];
   const SIZE = {FFA:1, '2v2':2, '3v3':3, '4v4':4, '6v6':6};
@@ -331,29 +331,35 @@ const MKWPlayerAnalysis = (() => {
       const formats=Object.fromEntries(FORMATS.map(m=>[m,0]));
       const formatParts={...formats};
       let participations=0,wins=0,runnerUps=0,finalists=0;
-      const entries=[];
+      const entries=[],absences=[];
       for(const e of events){
         const raw=resultText(data.players[player.sourceIndex].results[e.i]);
         const label=raw.split('/')[0].trim(), stage=stageOf(label), place=placeOf(label);
         const points=Number((raw.match(/\b(\d[\d,]*)\s*pts?\b/i)||[])[1]?.replace(/,/g,'')||0);
         formats[e.mode]+=points;
-        // Keep unconfirmed entries out, consistently with the website's records.
-        if(!raw.trim()||/^A\s*(?:\/|$)/i.test(raw)||/^[-—]$/.test(raw.trim())||/unconfirmed|未確定/i.test(raw))continue;
+        // Explicit absences appear in the results image only, never in stats or radar highlights.
+        // Unknown/unconfirmed results remain excluded; they are not assumed to be absences.
+        if(!raw.trim()||/^[-—]$/.test(raw.trim())||/unconfirmed|未確定/i.test(raw))continue;
+        const eventName=String(e.name??'大会名不明');
+        const type=/^MKB/i.test(eventName)?0:/summit/i.test(eventName)?1:2;
+        if(/^A\s*(?:\/|$)/i.test(raw)){
+          absences.push({event:e,eventName:eventName.replace(/^MKB\s+/i,''),points:0,display:'A',priority:900000,type,badge:'',resultLabel:'A'});
+          continue;
+        }
         participations++;formatParts[e.mode]++;
         const eliminated=['SF','QF','SEMIFINALISTS'].includes(stage)||/^[1-9]R$/.test(stage);
         const finalist=!eliminated&&(stage==='FINALIST'||(place!==null&&place<=24/R.SIZE[e.mode]&&points>0));
         if(finalist){finalists++;if(place===1)wins++;else if(place===2)runnerUps++;}
         const display=eliminated?(stage==='SEMIFINALISTS'?'SF':stage):place!==null?ordinal(place):stage==='FINALIST'?'Finalist':'—';
         const priority=eliminated?({SF:100,SEMIFINALISTS:100,QF:200,'4R':300,'3R':400,'2R':500,'1R':600}[stage]||900000):place??(stage==='FINALIST'?25:900000);
-        const eventName=String(e.name??'大会名不明');
-        const type=/^MKB/i.test(eventName)?0:/summit/i.test(eventName)?1:2;
         const badge=eliminated?'':stage==='FINALIST'?'other':place===1?'first':place===2?'second':place===3?'third':finalist?'other':'';
-        entries.push({event:e,eventName:eventName.replace(/^MKB\s+/i,''),points,display,priority,type,badge});
+        entries.push({event:e,eventName:eventName.replace(/^MKB\s+/i,''),points,display,priority,type,badge,resultLabel:eliminated?display:label.replace(/Semifinalists/ig,'SF')});
       }
       const points=Object.values(formats).reduce((a,b)=>a+b,0);
       if(!points&&!participations)continue;
       entries.sort((a,b)=>b.points-a.points||a.priority-b.priority||FORMATS.indexOf(a.event.mode)-FORMATS.indexOf(b.event.mode)||a.type-b.type||a.event.start-b.event.start||a.event.i-b.event.i);
-      rows.push({name:player.name,sourceIndex:player.sourceIndex,points,participations,wins,runnerUps,finalists,formats,formatParts,formatRanks:{},highlights:entries.slice(0,8)});
+      const history=[...entries,...absences].sort((a,b)=>b.event.start-a.event.start||b.event.end-a.event.end||a.event.i-b.event.i);
+      rows.push({name:player.name,sourceIndex:player.sourceIndex,points,participations,wins,runnerUps,finalists,formats,formatParts,formatRanks:{},highlights:entries.slice(0,8),history});
     }
     const ranked=assignRanks(rows,r=>r.points,(r,n)=>r.rank=n);
     for(const mode of FORMATS)assignRanks(rows,r=>r.formats[mode],(r,n)=>r.formatRanks[mode]=n);
@@ -466,7 +472,126 @@ const MKWPlayerAnalysis = (() => {
     fitted(disclaimer,40,973,1420-dateWidth,18,'#96aecf','left',false,12);
     if(dateText)text(dateText,1460,973,dateSize,'#b7c9e4','right',false);
   }
-  return {periods,selectedEvents,periodTitle,analyze,ordinal,draw};
+  // A long career history is split at a fixed row count to keep each PNG
+  // legible and well within mobile browser canvas-size limits.
+  const RESULT_PAGE_SIZE=40;
+  function resultsPage(row,requested=0){
+    const history=row.history||[];
+    const totalPages=Math.max(1,Math.ceil(history.length/RESULT_PAGE_SIZE));
+    const p=Number.isFinite(requested)?Math.floor(requested):0;
+    const page=Math.max(0,Math.min(p,totalPages-1));
+    const offset=page*RESULT_PAGE_SIZE;
+    return {page,totalPages,offset,total:history.length,entries:history.slice(offset,offset+RESULT_PAGE_SIZE)};
+  }
+  function eventDateRange(e){
+    const start=R.dateLabel(e.start),end=R.dateLabel(e.end);
+    return start===end?start:start+'～'+(start.slice(0,4)===end.slice(0,4)?end.slice(5):end);
+  }
+  function drawResults(canvas,row,periodLabel,updated,requestedPage=0){
+    const page=resultsPage(row,requestedPage);
+    const W=1400,rowH=55,bodyTop=350;
+    const tableBottom=bodyTop+Math.max(1,page.entries.length)*rowH+14;
+    const H=tableBottom+96;
+    canvas.width=W;canvas.height=H;
+    const ctx=canvas.getContext('2d');
+    if(!ctx)throw new Error('Canvasに対応したブラウザが必要です。');
+    const fonts='"Yu Gothic","YuGothic","Meiryo","Noto Sans CJK JP","Noto Sans JP",system-ui,sans-serif';
+    const font=(s,bold=true)=>{ctx.font=(bold?'700 ':'400 ')+s+'px '+fonts;};
+    const measure=(t,s,bold=true)=>{font(s,bold);return ctx.measureText(String(t)).width;};
+    function text(t,x,y,s,color=COLORS.ink,align='left',bold=true){
+      font(s,bold);ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(String(t),x,y);
+    }
+    function fitted(t,x,y,max,s,color=COLORS.ink,align='left',bold=true,min=15){
+      const value=String(t);
+      while(s>min&&measure(value,s,bold)>max)s--;
+      const chars=Array.from(value);
+      let shown=value;
+      if(measure(shown,s,bold)>max){
+        while(chars.length&&measure(chars.join('')+'…',s,bold)>max)chars.pop();
+        shown=chars.join('')+'…';
+      }
+      text(shown,x,y,s,color,align,bold);
+    }
+    function rect(x,y,w,h,r,fill){
+      ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+      ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+      ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+      ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();
+      ctx.fillStyle=fill;ctx.fill();
+    }
+    function line(x1,y1,x2,y2,color=COLORS.rule,width=2){
+      ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
+    }
+    ctx.fillStyle=COLORS.bg;ctx.fillRect(0,0,W,H);
+    ctx.fillStyle=COLORS.accent;ctx.fillRect(0,0,W,14);
+    const title='マリオカートワールド 24p大規模大会 '+periodLabel.replace(/ランキング$/,'');
+    fitted(title,40,54,1172,40,'#f5f8ff','left',true,22);
+    rect(1232,26,128,54,9,COLORS.accent);text('全形式',1296,53,28,'#fff','center');
+    // The same rank and points as the selected radar image, not a separate ranking.
+    rect(28,96,1344,140,18,COLORS.card);
+    text('PLAYER NAME / RANK',54,123,23,COLORS.muted);
+    fitted(row.name+' / '+ordinal(row.rank),54,181,738,55,COLORS.ink,'left',true,24);
+    line(832,120,832,214);line(1054,120,1054,214);
+    text('出場大会',943,133,21,COLORS.muted,'center');
+    fitted(fmt(row.participations)+'大会',943,183,198,39,COLORS.points,'center',true,21);
+    text('総獲得ポイント',1206,133,21,COLORS.muted,'center');
+    fitted(pts(row.points),1206,183,266,39,COLORS.points,'center',true,21);
+    // Retain final placements; elimination rounds show only the stage; explicit absences show A / 0 pts.
+    rect(28,252,1344,tableBottom-252,18,COLORS.card);
+    text('大会結果一覧',54,281,32,COLORS.ink);
+    // Compact, colour-matched legend to the right of the result-table title.
+    const legend=[
+      {label:'優勝',badge:BADGES.first},{label:'準優勝',badge:BADGES.second},
+      {label:'3位',badge:BADGES.third},{label:'Finalist',badge:BADGES.other},
+      {label:'SF：準決勝'},{label:'QF：準々決勝'},{label:'A：欠場'}
+    ];
+    const legendLeft=54+measure('大会結果一覧',32)+28,legendRight=1344;
+    let legendSize=23,legendGap=16;
+    const legendWidths=()=>legend.map(item=>measure(item.label,legendSize)+(item.badge?24:0));
+    let widths=legendWidths(),legendWidth=()=>widths.reduce((a,b)=>a+b,0)+legendGap*(legend.length-1);
+    while(legendSize>15&&legendWidth()>legendRight-legendLeft){legendSize--;widths=legendWidths();}
+    if(legendWidth()>legendRight-legendLeft)legendGap=8;
+    let lx=legendRight-legendWidth();
+    legend.forEach((item,i)=>{
+      const w=widths[i];
+      if(item.badge){
+        rect(lx,264,w,34,7,item.badge[0]);
+        text(item.label,lx+w/2,281,legendSize,item.badge[1],'center');
+      }else{
+        text(item.label,lx,281,legendSize,COLORS.muted);
+      }
+      lx+=w+legendGap;
+    });
+    line(54,306,1344,306);
+    const labelY=329;
+    text('開催日',54,labelY,21,COLORS.muted);
+    text('大会名',322,labelY,21,COLORS.muted);
+    text('形式',813,labelY,21,COLORS.muted,'center');
+    text('成績',1002,labelY,21,COLORS.muted,'center');
+    text('Points',1344,labelY,21,COLORS.muted,'right');
+    line(54,346,1344,346);
+    page.entries.forEach((entry,i)=>{
+      const y=bodyTop+i*rowH;
+      if(i%2)rect(44,y+1,1312,rowH-2,7,COLORS.alt);
+      fitted(eventDateRange(entry.event),54,y+rowH/2,250,23,COLORS.muted,'left',false,17);
+      fitted(String(entry.eventName??'大会名不明'),322,y+rowH/2,427,27,COLORS.ink,'left',true,17);
+      fitted(entry.event.mode,813,y+rowH/2,95,24,COLORS.ink,'center',true,17);
+      const badge=BADGES[entry.badge];
+      if(badge)rect(907,y+6,190,rowH-12,8,badge[0]);
+      fitted(entry.resultLabel||entry.display,1002,y+rowH/2,180,25,badge?badge[1]:COLORS.ink,'center',true,15);
+      fitted(pts(entry.points),1344,y+rowH/2,216,26,COLORS.points,'right',true,18);
+    });
+    if(!page.entries.length)text('対象期間の大会成績はありません。',54,bodyTop+rowH/2,23,COLORS.muted);
+    const updatedText=String(updated||'').replace(/^(\d{4})-(\d{2})-(\d{2})/,'$1/$2/$3').replace(/\s*\+0900$/,'（JST）');
+    const pageInfo=page.totalPages>1?((page.offset+1)+'～'+(page.offset+page.entries.length)+' / '+fmt(page.total)+'大会　('+ (page.page+1)+' / '+page.totalPages+')'):'';
+    const pageInfoWidth=pageInfo?measure(pageInfo,19)+24:0;
+    fitted('ランキング詳細は https://mkw-bit.github.io/mkw-ranking/ を参照してください。',40,tableBottom+20,1320-pageInfoWidth,18,'#b7c9e4','left',false,14);
+    if(pageInfo)text(pageInfo,1360,tableBottom+20,19,'#b7c9e4','right');
+    fitted('MKCentralおよびMKBとは関係なく、両団体の運営・公認・協賛によるものではありません。',40,tableBottom+47,1320,18,'#96aecf','left',false,13);
+    if(updatedText)fitted('データ更新：'+updatedText,1360,tableBottom+74,1320,23,'#b7c9e4','right',false,16);
+    return page;
+  }
+  return {periods,selectedEvents,periodTitle,analyze,ordinal,draw,drawResults,resultsPage,eventDateRange};
 })();
 
 // Export calculation helpers for offline verification without requiring a DOM.
@@ -715,6 +840,7 @@ if(typeof document!=='undefined') {
     }
     // Personal analysis tab: one cached calculation per selected period.
     let playerInitialized=false, playerRows=[], chosenPlayer=null, currentPlayer=null;
+    let playerView='radar', resultPage=0;
     const playerCache=new Map();
     const playerPeriods=new Map();
     function preparePlayerTab(){
@@ -730,12 +856,22 @@ if(typeof document!=='undefined') {
       $('player-search').addEventListener('input',filterPlayers);
       $('player-select').addEventListener('change',()=>{
         chosenPlayer=$('player-select').value;
+        resultPage=0;
         paintPlayer();
       });
+      for(const view of ['radar','results']){
+        $('player-view-'+view).addEventListener('click',()=>{
+          if(playerView!==view){playerView=view;resultPage=0;paintPlayer();}
+        });
+      }
+      $('player-results-prev').addEventListener('click',()=>{if(resultPage>0){resultPage--;paintPlayer();}});
+      $('player-results-next').addEventListener('click',()=>{if(currentPlayer&&resultPage+1<MKWPlayerAnalysis.resultsPage(currentPlayer,resultPage).totalPages){resultPage++;paintPlayer();}});
       $('player-download').addEventListener('click',()=>{
         if(!currentPlayer)return;
         const name=Array.from(currentPlayer.name).slice(0,80).join('').replace(/[\\/:*?"<>|\x00-\x1f]/g,'_').replace(/[. ]+$/,'')||'player';
-        const filename='MKW_'+(playerPeriods.get(periodSelect.value)||'All season')+'_'+String(currentPlayer.rank).padStart(3,'0')+'_'+name+'.png';
+        const page=MKWPlayerAnalysis.resultsPage(currentPlayer,resultPage);
+        const suffix=playerView==='results'?'_大会結果一覧'+(page.totalPages>1?'_'+String(page.page+1).padStart(2,'0')+'of'+String(page.totalPages).padStart(2,'0'):''):'';
+        const filename='MKW_'+(playerPeriods.get(periodSelect.value)||'All season')+'_'+String(currentPlayer.rank).padStart(3,'0')+'_'+name+suffix+'.png';
         $('player-canvas').toBlob(blob=>{
           if(!blob){playerMessage('画像を保存できませんでした。再試行してください。');return;}
           const url=URL.createObjectURL(blob);
@@ -748,12 +884,13 @@ if(typeof document!=='undefined') {
         const button=$('player-zoom'),zoomed=button.getAttribute('aria-pressed')==='true';
         button.setAttribute('aria-pressed',String(!zoomed));
         button.textContent=zoomed?'画像を拡大':'全体表示';
-        $('player-canvas-scroll').className='record-player-canvas-scroll'+(!zoomed?' is-zoomed':'');
+        $('player-canvas-scroll').classList.toggle('is-zoomed',!zoomed);
         if(zoomed)$('player-canvas-scroll').scrollLeft=0;
       });
       reloadPlayerPeriod();
     }
     function reloadPlayerPeriod(){
+      resultPage=0;
       const key=$('player-period').value;
       if(!playerCache.has(key))playerCache.set(key,MKWPlayerAnalysis.analyze(rawData,report.model,key));
       // Rank cutoff, including any players tied for 300th place.
@@ -772,7 +909,10 @@ if(typeof document!=='undefined') {
         const opt=element('option','',MKWPlayerAnalysis.ordinal(row.rank)+' | '+row.name+' | '+num(row.points)+' pts');
         opt.value=String(row.sourceIndex);select.append(opt);
       }
-      if(!matching.some(r=>String(r.sourceIndex)===chosenPlayer))chosenPlayer=matching.length?String(matching[0].sourceIndex):null;
+      if(!matching.some(r=>String(r.sourceIndex)===chosenPlayer)){
+        chosenPlayer=matching.length?String(matching[0].sourceIndex):null;
+        resultPage=0;
+      }
       if(chosenPlayer!==null)select.value=chosenPlayer;
       select.disabled=!matching.length;
       paintPlayer();
@@ -783,6 +923,9 @@ if(typeof document!=='undefined') {
       const row=playerRows.find(r=>String(r.sourceIndex)===chosenPlayer);
       currentPlayer=null;
       $('player-download').disabled=true;
+      $('player-results-pages').hidden=true;
+      for(const view of ['radar','results'])$('player-view-'+view).setAttribute('aria-pressed',String(playerView===view));
+      scroll.classList.toggle('is-results',playerView==='results');
       if(!row){
         scroll.hidden=true;
         playerMessage(playerRows.length?'上位300位内に一致するプレイヤーが見つかりません。':'対象期間の大会成績はありません。');
@@ -792,8 +935,18 @@ if(typeof document!=='undefined') {
         const key=$('player-period').value;
         const label=playerPeriods.get(key)||'All season';
         const titleLabel=MKWPlayerAnalysis.periodTitle(report.model,key,label);
-        MKWPlayerAnalysis.draw(canvas,row,titleLabel,report.model.updated);
-        canvas.setAttribute('aria-label',row.name+' '+titleLabel+' '+MKWPlayerAnalysis.ordinal(row.rank)+' 総獲得 '+num(row.points)+' Points、出場'+row.participations+'大会、優勝'+row.wins+'回、準優勝'+row.runnerUps+'回、決勝進出'+row.finalists+'回。'+MODES.slice(1).map(m=>m+' '+num(row.formats[m])+' Points').join('、'));
+        if(playerView==='results'){
+          const page=MKWPlayerAnalysis.drawResults(canvas,row,titleLabel,report.model.updated,resultPage);
+          resultPage=page.page;
+          $('player-results-pages').hidden=page.totalPages<=1;
+          $('player-results-prev').disabled=page.page===0;
+          $('player-results-next').disabled=page.page+1>=page.totalPages;
+          $('player-results-page-label').textContent=(page.page+1)+' / '+page.totalPages+' ページ';
+          canvas.setAttribute('aria-label',row.name+' '+titleLabel+' 大会結果一覧、出場'+num(row.participations)+'大会、総獲得 '+num(row.points)+' Points。'+page.entries.map(e=>MKWPlayerAnalysis.eventDateRange(e.event)+' '+e.eventName+' '+e.event.mode+' '+e.resultLabel+' '+num(e.points)+' Points').join('。'));
+        }else{
+          MKWPlayerAnalysis.draw(canvas,row,titleLabel,report.model.updated);
+          canvas.setAttribute('aria-label',row.name+' '+titleLabel+' '+MKWPlayerAnalysis.ordinal(row.rank)+' 総獲得 '+num(row.points)+' Points、出場'+row.participations+'大会、優勝'+row.wins+'回、準優勝'+row.runnerUps+'回、決勝進出'+row.finalists+'回。'+MODES.slice(1).map(m=>m+' '+num(row.formats[m])+' Points').join('、'));
+        }
         currentPlayer=row;scroll.hidden=false;$('player-download').disabled=false;
         playerMessage('');
       }catch(error){
